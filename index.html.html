@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yousaf OS - System Manager Pro</title>
+<style>
+    :root {
+        --bg-color: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.7);
+        --accent: #3b82f6;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+    body {
+        background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+        background-size: cover;
+        color: var(--text-main);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Glassmorphism Container */
+    .main-container {
+        width: 90%;
+        height: 85%;
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        overflow: hidden;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    /* Sidebar */
+    .sidebar {
+        background: rgba(0, 0, 0, 0.2);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--accent);
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-item {
+        padding: 12px 15px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-item:hover, .nav-item.active {
+        background: rgba(59, 130, 246, 0.2);
+        color: var(--accent);
+    }
+
+    .user-profile {
+        margin-top: auto;
+        padding: 15px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    /* Main Content */
+    .content {
+        padding: 30px;
+        overflow-y: auto;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .status-badge {
+        background: rgba(16, 185, 129, 0.2);
+        color: var(--success);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    /* Dashboard Grid */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card h3 {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .metric {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 3px;
+        margin-top: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--accent);
+        width: 0%;
+        transition: width 1s ease;
+    }
+
+    /* Terminal Section */
+    .terminal {
+        background: #000;
+        border-radius: 10px;
+        padding: 20px;
+        font-family: 'Consolas', monospace;
+        height: 300px;
+        overflow-y: auto;
+        border: 1px solid #333;
+        position: relative;
+    }
+
+    .terminal-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #333;
+        padding: 5px 10px;
+        font-size: 12px;
+        color: #aaa;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .terminal-body {
+        margin-top: 25px;
+        color: #0f0;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .command-line {
+        display: flex;
+        margin-top: 10px;
+    }
+
+    .prompt { color: #3b82f6; margin-right: 10px; }
+    
+    input.cmd-input {
+        background: transparent;
+        border: none;
+        color: white;
+        flex: 1;
+        outline: none;
+        font-family: 'Consolas', monospace;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    
+    th, td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        font-size: 14px;
+    }
+    
+    th { color: var(--text-muted); font-weight: 600; }
+    
+    tr:hover { background: rgba(255,255,255,0.02); }
+
+    .tag {
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+    }
+    .tag-running { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .tag-sleeping { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+
+</style>
+</head>
+<body>
+
+<div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <span>⚡</span> Yousaf OS
+        </div>
+        <div class="nav-item active" onclick="switchTab('dashboard')">📊 Dashboard</div>
+        <div class="nav-item" onclick="switchTab('processes')">⚙️ Processes</div>
+        <div class="nav-item" onclick="switchTab('network')">🌐 Network</div>
+        <div class="nav-item" onclick="switchTab('terminal')">💻 Terminal</div>
+        
+        <div class="user-profile">
+            <div class="avatar">YS</div>
+            <div>
+                <div style="font-weight: bold;">Yousaf Developer</div>
+                <div style="font-size: 12px; color: #aaa;">Admin Access</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content" id="mainContent">
+        <!-- Dashboard View -->
+        <div id="view-dashboard">
+            <div class="header">
+                <div>
+                    <h1>System Overview</h1>
+                    <p style="color: var(--text-muted);">Real-time performance monitoring by Yousaf</p>
+                </div>
+                <div class="status-badge">● System Online</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>CPU Usage</h3>
+                    <div class="metric" id="cpu-val">12%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 12%"></div></div>
+                    <p style="font-size: 12px; color: #aaa; margin-top: 5px;">Intel Core i7-12700K</p>
+                </div>
+                <div class="card">
+                    <h3>Memory (RAM)</h3>
+                    <div class="metric" id="ram-val">4.2 GB</div>
+                    <div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width: 45%; background: #8b5cf6;"></div></div>
+                    <p style="font-size: 12px; color: #aaa; margin-top: 5px;">16.0 GB DDR4 Available</p>
+                </div>
+                <div class="card">
+                    <h3>Disk Activity</h3>
+                    <div class="metric" id="disk-val">24 MB/s</div>
+                    <div class="progress-bar"><div class="progress-fill" id="disk-bar" style="width: 30%; background: #10b981;"></div></div>
+                    <p style="font-size: 12px; color: #aaa; margin-top: 5px;">C: Drive (SSD)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Active Services</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service Name</th>
+                            <th>PID</th>
+                            <th>Status</th>
+                            <th>CPU</th>
+                        </tr>
+                    </thead>
+                    <tbody id="service-table">
+                        <tr><td>Chrome.exe</td><td>4521</td><td><span class="tag tag-running">Running</span></td><td>1.2%</td></tr>
+                        <tr><td>VS Code</td><td>8821</td><td><span class="tag tag-running">Running</span></td><td>0.8%</td></tr>
+                        <tr><td>Spotify</td><td>1204</td><td><span class="tag tag-sleeping">Suspended</span></td><td>0.1%</td></tr>
+                        <tr><td>Node.js</td><td>9921</td><td><span class="tag tag-running">Running</span></td><td>2.4%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Terminal View (Hidden by default) -->
+        <div id="view-terminal" style="display: none;">
+            <div class="header">
+                <h1>Command Prompt</h1>
+            </div>
+            <div class="terminal" onclick="document.getElementById('cmd').focus()">
+                <div class="terminal-header">
+                    <span>Administrator: Command Prompt</span>
+                    <span>X</span>
+                </div>
+                <div class="terminal-body" id="term-output">
+                    Microsoft Windows [Version 10.0.19045]<br>
+                    (c) Yousaf Developer Corporation. All rights reserved.<br><br>
+                    C:\Users\Yousaf> system_check --init<br>
+                    > Initializing core modules... OK<br>
+                    > Loading user profile... OK<br>
+                    > Connection established.<br><br>
+                </div>
+                <div class="command-line">
+                    <span class="prompt">C:\Users\Yousaf></span>
+                    <input type="text" class="cmd-input" id="cmd" autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simulation Logic
+    function updateMetrics() {
+        // CPU
+        let cpu = Math.floor(Math.random() * 30) + 10;
+        document.getElementById('cpu-val').innerText = cpu + "%";
+        document.getElementById('cpu-bar').style.width = cpu + "%";
+        
+        // RAM
+        let ram = (Math.random() * 2 + 3).toFixed(1);
+        let ramPercent = (ram / 16) * 100;
+        document.getElementById('ram-val').innerText = ram + " GB";
+        document.getElementById('ram-bar').style.width = ramPercent + "%";
+
+        // Disk
+        let disk = Math.floor(Math.random() * 50) + 5;
+        document.getElementById('disk-val').innerText = disk + " MB/s";
+        document.getElementById('disk-bar').style.width = (disk/2) + "%";
+    }
+
+    setInterval(updateMetrics, 2000);
+
+    // Tab Switching
+    function switchTab(tabName) {
+        // Hide all views
+        document.getElementById('view-dashboard').style.display = 'none';
+        document.getElementById('view-terminal').style.display = 'none';
+        
+        // Remove active class from nav
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        
+        // Show selected view
+        if(tabName === 'dashboard') {
+            document.getElementById('view-dashboard').style.display = 'block';
+            document.querySelectorAll('.nav-item')[0].classList.add('active');
+        } else if (tabName === 'terminal') {
+            document.getElementById('view-terminal').style.display = 'block';
+            document.querySelectorAll('.nav-item')[3].classList.add('active');
+            document.getElementById('cmd').focus();
+        } else {
+            alert("This module is under development by Yousaf Developer!");
+        }
+    }
+
+    // Terminal Logic
+    const cmdInput = document.getElementById('cmd');
+    const output = document.getElementById('term-output');
+
+    cmdInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            const command = this.value;
+            output.innerHTML += `<div><span class="prompt">C:\\Users\\Yousaf></span> ${command}</div>`;
+            
+            // Simple responses
+            if(command.toLowerCase() === 'help') {
+                output.innerHTML += `<div>Available commands: help, clear, date, yousaf, exit</div>`;
+            } else if (command.toLowerCase() === 'clear') {
+                output.innerHTML = '';
+            } else if (command.toLowerCase() === 'date') {
+                output.innerHTML += `<div>${new Date().toString()}</div>`;
+            } else if (command.toLowerCase() === 'yousaf') {
+                output.innerHTML += `<div style="color: #3b82f6">Yousaf Developer is the best coder! 🚀</div>`;
+            } else {
+                output.innerHTML += `<div style="color: #ef4444">'${command}' is not recognized as an internal or external command.</div>`;
+            }
+            
+            this.value = '';
+            // Scroll to bottom
+            document.querySelector('.terminal').scrollTop = document.querySelector('.terminal').scrollHeight;
+        }
+    });
+</script>
+
+</body>
+</html>
