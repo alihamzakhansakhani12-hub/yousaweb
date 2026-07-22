@@ -3,31 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Yousaf Developer — Professional Web Developer specializing in modern, responsive, and high-performance web applications.">
-    <title>Yousaf Developer | Professional Web Developer</title>
+    <meta name="description" content="Yousaf Developer — Web Developer, AI Content Creator, Video Editor & Graphic Designer. Building digital experiences across multiple creative disciplines.">
+    <title>Yousaf | Developer • Creator • Designer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #0f62fe;
             --primary-dark: #0043ce;
+            --accent-ai: #8b5cf6;
+            --accent-video: #ef4444;
+            --accent-design: #f59e0b;
             --dark: #161616;
             --gray: #525252;
-            --light: #f3f3f3;
-            --success: #24a148;
+            --light: #f9f9fb;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
             color: var(--dark);
-            background-color: #f9f9fb;
+            background-color: var(--light);
             line-height: 1.6;
         }
 
@@ -55,11 +53,13 @@
         }
 
         .logo {
-            font-weight: 700;
+            font-weight: 800;
             font-size: 1.5rem;
-            color: var(--primary);
+            color: var(--dark);
             text-decoration: none;
         }
+
+        .logo span { color: var(--primary); }
 
         nav ul {
             display: flex;
@@ -74,28 +74,38 @@
             transition: color 0.3s;
         }
 
-        nav a:hover {
-            color: var(--primary);
-        }
+        nav a:hover { color: var(--primary); }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
-            padding: 100px 0;
+            padding: 120px 0;
             background: linear-gradient(135deg, #f0f5ff 0%, #e6f0ff 100%);
             text-align: center;
         }
 
         .hero h1 {
             font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--dark);
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero .roles {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero .roles span {
+            display: inline-block;
+            margin: 0 10px;
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--gray);
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto 40px;
         }
 
@@ -116,60 +126,86 @@
             box-shadow: 0 4px 12px rgba(15, 98, 254, 0.3);
         }
 
-        /* About */
-        .section {
+        /* Services Section */
+        .services {
             padding: 100px 0;
+            background: white;
         }
 
         .section-title {
             text-align: center;
-            font-size: 2rem;
+            font-size: 2.2rem;
+            font-weight: 700;
             margin-bottom: 60px;
-            color: var(--dark);
         }
 
-        .about-grid {
+        .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        .service-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
             transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid transparent;
         }
 
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
         }
 
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 16px;
-            color: var(--dark);
+        .service-card.dev { border-top-color: var(--primary); }
+        .service-card.ai { border-top-color: var(--accent-ai); }
+        .service-card.video { border-top-color: var(--accent-video); }
+        .service-card.design { border-top-color: var(--accent-design); }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
         }
 
-        .skills {
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            justify-content: center;
+            gap: 8px;
             margin-top: 20px;
         }
 
-        .skill-tag {
-            background: rgba(15, 98, 254, 0.1);
-            color: var(--primary);
-            padding: 6px 16px;
+        .service-tag {
+            padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: 500;
+            font-size: 0.75rem;
+            font-weight: 600;
         }
 
+        .dev .service-tag { background: rgba(15,98,254,0.1); color: var(--primary); }
+        .ai .service-tag { background: rgba(139,92,246,0.1); color: var(--accent-ai); }
+        .video .service-tag { background: rgba(239,68,68,0.1); color: var(--accent-video); }
+        .design .service-tag { background: rgba(245,158,11,0.1); color: var(--accent-design); }
+
         /* Projects */
+        .projects {
+            padding: 100px 0;
+        }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -181,26 +217,42 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
         }
+
+        .project-card:hover { transform: translateY(-5px); }
 
         .project-img {
             height: 200px;
-            background: linear-gradient(45deg, #0f62fe, #5699d2);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 3rem;
             color: white;
-            font-size: 2rem;
         }
 
-        .project-info {
-            padding: 25px;
+        .project-img.dev-bg { background: linear-gradient(135deg, #0f62fe, #5699d2); }
+        .project-img.ai-bg { background: linear-gradient(135deg, #8b5cf6, #c084fc); }
+        .project-img.video-bg { background: linear-gradient(135deg, #ef4444, #fca5a5); }
+        .project-img.design-bg { background: linear-gradient(135deg, #f59e0b, #fcd34d); }
+
+        .project-info { padding: 25px; }
+        .project-info h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .project-info p { color: var(--gray); font-size: 0.9rem; margin-bottom: 15px; }
+
+        .project-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 5px;
         }
 
-        .project-info h3 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
+        .badge-dev { background: rgba(15,98,254,0.1); color: var(--primary); }
+        .badge-ai { background: rgba(139,92,246,0.1); color: var(--accent-ai); }
+        .badge-video { background: rgba(239,68,68,0.1); color: var(--accent-video); }
+        .badge-design { background: rgba(245,158,11,0.1); color: var(--accent-design); }
 
         /* Contact */
         .contact {
@@ -209,9 +261,7 @@
             padding: 100px 0;
         }
 
-        .contact .section-title {
-            color: white;
-        }
+        .contact .section-title { color: white; }
 
         .contact-grid {
             display: grid;
@@ -222,11 +272,13 @@
         .contact-info p {
             margin-bottom: 20px;
             opacity: 0.9;
+            font-size: 1.05rem;
         }
 
         .social-links {
             display: flex;
-            gap: 20px;
+            gap: 15px;
+            margin-top: 25px;
         }
 
         .social-link {
@@ -239,6 +291,8 @@
             justify-content: center;
             color: white;
             text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
             transition: all 0.3s;
         }
 
@@ -247,27 +301,45 @@
             transform: translateY(-3px);
         }
 
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .contact-form button {
+            width: 100%;
+            cursor: pointer;
+            border: none;
+        }
+
         /* Footer */
         footer {
             background: #000;
-            color: #999;
+            color: #666;
             text-align: center;
             padding: 30px 0;
-            margin-top: 80px;
+            font-size: 0.9rem;
         }
 
         @media (max-width: 768px) {
-            .header-inner {
-                flex-direction: column;
-                gap: 20px;
-            }
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .hero h1 {
-                font-size: 2.5rem;
-            }
+            .header-inner { flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero .roles { font-size: 1.1rem; }
+            .hero .roles span { display: block; margin: 5px 0; }
         }
     </style>
 </head>
@@ -277,11 +349,11 @@
     <header>
         <div class="container">
             <div class="header-inner">
-                <a href="#" class="logo">Yousaf Developer</a>
+                <a href="#" class="logo"><span>Yousaf</span> Developer</a>
                 <nav>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
                         <li><a href="#projects">Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
@@ -294,34 +366,60 @@
     <section id="home" class="hero">
         <div class="container">
             <h1>Hi, I'm Yousaf</h1>
-            <p>Professional Web Developer building clean, fast, and user-centric digital experiences.</p>
-            <a href="#contact" class="btn">Get In Touch</a>
+            <div class="roles">
+                <span>Web Developer</span> •
+                <span>AI Content Creator</span> •
+                <span>Video Editor</span> •
+                <span>Graphic Designer</span>
+            </div>
+            <p>I combine code, creativity, and AI to build stunning digital experiences — from websites to videos to visual identities.</p>
+            <a href="#contact" class="btn">Let's Work Together</a>
         </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="section">
+    <!-- Services -->
+    <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-grid">
-                <div class="card">
-                    <h3>Who I Am</h3>
-                    <p>I'm a passionate front-end developer with expertise in HTML, CSS, and JavaScript. I focus on creating intuitive interfaces that users love.</p>
-                    <div class="skills">
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Responsive Design</span>
+            <h2 class="section-title">What I Do</h2>
+            <div class="services-grid">
+                <div class="service-card dev">
+                    <div class="service-icon">💻</div>
+                    <h3>Web Development</h3>
+                    <p>Custom websites and web applications built with clean, modern code. Responsive, fast, and SEO-friendly.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">HTML/CSS/JS</span>
+                        <span class="service-tag">Responsive</span>
+                        <span class="service-tag">GitHub</span>
                     </div>
                 </div>
-                <div class="card">
-                    <h3>What I Do</h3>
-                    <p>I build modern websites and web applications from scratch — no templates, no shortcuts. Every pixel is crafted with purpose.</p>
-                    <div class="skills">
-                        <span class="skill-tag">UI/UX Design</span>
-                        <span class="skill-tag">Performance Optimization</span>
-                        <span class="skill-tag">Cross-browser Testing</span>
-                        <span class="skill-tag">Git & GitHub</span>
+                <div class="service-card ai">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI Content Creation</h3>
+                    <p>Leveraging AI tools to generate high-quality written content, scripts, social media posts, and creative copy at scale.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Prompt Engineering</span>
+                        <span class="service-tag">Copywriting</span>
+                        <span class="service-tag">Social Media</span>
+                    </div>
+                </div>
+                <div class="service-card video">
+                    <div class="service-icon">🎬</div>
+                    <h3>Video Editing</h3>
+                    <p>Professional video editing for YouTube, social media, ads, and corporate content. Color grading, transitions, and sound design.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Premiere Pro</span>
+                        <span class="service-tag">DaVinci Resolve</span>
+                        <span class="service-tag">Motion Graphics</span>
+                    </div>
+                </div>
+                <div class="service-card design">
+                    <div class="service-icon">🎨</div>
+                    <h3>Graphic Design</h3>
+                    <p>Eye-catching visuals including logos, social media graphics, banners, thumbnails, and complete brand identity packages.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Photoshop</span>
+                        <span class="service-tag">Illustrator</span>
+                        <span class="service-tag">Canva</span>
                     </div>
                 </div>
             </div>
@@ -329,32 +427,40 @@
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="section">
+    <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title">My Work</h2>
+            <h2 class="section-title">Featured Work</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <div class="project-img">📱</div>
+                    <div class="project-img dev-bg"></div>
                     <div class="project-info">
+                        <span class="project-badge badge-dev">Development</span>
                         <h3>System Manager Pro</h3>
-                        <p>A Windows-inspired dashboard with real-time system monitoring and interactive terminal.</p>
-                        <a href="#" class="btn" style="background:#333; font-size:0.85rem;">View Demo</a>
+                        <p>Windows-inspired dashboard with real-time monitoring and interactive terminal.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-img">🧮</div>
+                    <div class="project-img ai-bg">🤖</div>
                     <div class="project-info">
-                        <h3>Scientific Calculator</h3>
-                        <p>A fully functional scientific calculator with rainbow animations and luxury branding.</p>
-                        <a href="#" class="btn" style="background:#333; font-size:0.85rem;">View Demo</a>
+                        <span class="project-badge badge-ai">AI Content</span>
+                        <h3>AI-Powered Blog Series</h3>
+                        <p>30+ articles generated and refined using AI workflows for a tech publication.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-img">🌐</div>
+                    <div class="project-img video-bg">🎬</div>
                     <div class="project-info">
-                        <h3>Portfolio Website</h3>
-                        <p>This site — built entirely with HTML, CSS, and vanilla JS. No frameworks.</p>
-                        <a href="#" class="btn" style="background:#333; font-size:0.85rem;">Source Code</a>
+                        <span class="project-badge badge-video">Video</span>
+                        <h3>YouTube Channel Edits</h3>
+                        <p>End-to-end editing for a growing YouTube channel — cuts, effects, thumbnails.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img design-bg">🎨</div>
+                    <div class="project-info">
+                        <span class="project-badge badge-design">Design</span>
+                        <h3>Brand Identity Package</h3>
+                        <p>Complete branding: logo, color palette, typography, and social media kit.</p>
                     </div>
                 </div>
             </div>
@@ -364,25 +470,25 @@
     <!-- Contact -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Let's Talk</h2>
+            <h2 class="section-title">Get In Touch</h2>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <p>I'm currently open to freelance projects and full-time opportunities.</p>
-                    <p>Email me at: <a href="mailto:yousaf.dev@example.com" style="color:#0f62fe; text-decoration:underline;">yousaf.dev@example.com</a></p>
-                    <p>Based in Pakistan</p>
+                    <p>I'm available for freelance projects, full-time roles, and creative collaborations across all four disciplines.</p>
+                    <p>📧 yousaf.dev@example.com</p>
+                    <p>📍 Pakistan</p>
                     <div class="social-links">
-                        <a href="#" class="social-link">𝕏</a>
                         <a href="#" class="social-link">GH</a>
                         <a href="#" class="social-link">LI</a>
+                        <a href="#" class="social-link">YT</a>
+                        <a href="#" class="social-link">IG</a>
                     </div>
                 </div>
-                <div class="card">
-                    <h3>Send a Message</h3>
+                <div class="contact-form">
                     <form>
-                        <input type="text" placeholder="Your Name" style="width:100%; padding:14px; margin:10px 0; border:1px solid #ddd; border-radius:8px;">
-                        <input type="email" placeholder="Your Email" style="width:100%; padding:14px; margin:10px 0; border:1px solid #ddd; border-radius:8px;">
-                        <textarea placeholder="Your Message" rows="5" style="width:100%; padding:14px; margin:10px 0; border:1px solid #ddd; border-radius:8px;"></textarea>
-                        <button type="submit" class="btn" style="width:100%;">Send Message</button>
+                        <input type="text" placeholder="Your Name">
+                        <input type="email" placeholder="Your Email">
+                        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+                        <button type="submit" class="btn">Send Message</button>
                     </form>
                 </div>
             </div>
