@@ -4,79 +4,183 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yousaf - Professional Portfolio</title>
+    <!-- Google Fonts for Stylish Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
     <style>
         /* بنیادی سیٹنگز */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; overflow-x: hidden; }
         
         /* ہیڈر سیکشن */
         header { 
-            background: #fff; 
-            padding: 40px 20px; 
             text-align: center; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
-            margin-bottom: 50px;
+            padding: 80px 20px 50px; 
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
         }
-        header h1 { font-size: 3rem; color: #1a1a1a; letter-spacing: 1px; margin-bottom: 10px; }
-        header p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        .name-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #2563eb, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        .subtitle { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
         /* کارڈز کا کنٹینر */
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
 
         /* کارڈ کا ڈیزائن */
         .card { 
             background: #fff; 
-            padding: 35px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-top: 4px solid #2563eb; /* پروفیشنل بلیو بار */
+            padding: 40px 30px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04); 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-        .card h2 { font-size: 1.5rem; margin-bottom: 15px; color: #1a1a1a; }
-        .card p { color: #555; font-size: 0.95rem; margin-bottom: 15px; }
-        .skills { font-size: 0.85rem; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(37, 99, 235, 0.1); }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, #2563eb, #9333ea);
+        }
+        .card h2 { font-size: 1.4rem; margin-bottom: 10px; color: #1a1a1a; }
+        .card p { color: #666; font-size: 0.9rem; line-height: 1.6; }
+        .click-hint { 
+            margin-top: 20px; font-size: 0.8rem; color: #2563eb; font-weight: 600; 
+            display: flex; align-items: center; gap: 5px; opacity: 0.8;
+        }
 
-        /* موبائل کے لیے ریسپانسو */
+        /* ماڈل (Pop-up) کا ڈیزائن */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: #fff; width: 90%; max-width: 600px; padding: 40px;
+            border-radius: 20px; position: relative; transform: scale(0.9); transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        
+        .close-btn {
+            position: absolute; top: 20px; right: 25px; font-size: 1.8rem;
+            cursor: pointer; color: #999; transition: color 0.2s;
+        }
+        .close-btn:hover { color: #333; }
+        
+        .modal-title { font-size: 2rem; margin-bottom: 20px; color: #1a1a1a; }
+        .modal-body { color: #555; line-height: 1.8; font-size: 1rem; }
+        .modal-skills { margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; }
+        .skill-tag {
+            display: inline-block; background: #f0f4ff; color: #2563eb;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+            margin-right: 8px; margin-bottom: 8px;
+        }
+
         @media (max-width: 768px) {
-            header h1 { font-size: 2.2rem; }
-            .container { grid-template-columns: 1fr; }
+            .name-title { font-size: 2.5rem; }
+            .modal-content { padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ہیڈر: آپ کا نام -->
     <header>
-        <h1>Yousaf</h1>
-        <p>AI Content Creator | Video Editor | Graphic Designer | Software Developer</p>
+        <h1 class="name-title">Hi, I'm Yousaf</h1>
+        <p class="subtitle">AI Content Creator | Video Editor | Graphic Designer | Software Developer</p>
     </header>
 
-    <!-- کارڈز سیکشن -->
     <div class="container">
-        
-        <!-- کارڈ 1: AI Development -->
-        <div class="card">
+        <!-- کارڈ 1 -->
+        <div class="card" onclick="openModal('ai')">
             <h2>🤖 AI & Software Development</h2>
-            <p>Building intelligent tools that integrate AI interaction with automated coding. Specialized in creating extensions and software solutions that enhance productivity through machine learning.</p>
-            <div class="skills">Python • Flask • Google Gemini API • Automation</div>
+            <p>Building intelligent tools that integrate AI interaction with automated coding.</p>
+            <div class="click-hint">Click to view details →</div>
         </div>
 
-        <!-- کارڈ 2: Video Editing -->
-        <div class="card">
+        <!-- کارڈ 2 -->
+        <div class="card" onclick="openModal('video')">
             <h2>🎬 Video Editing</h2>
-            <p>Crafting compelling visual stories with professional-grade editing. Expertise in color grading, motion graphics, and sound design to deliver high-quality content for digital platforms.</p>
-            <div class="skills">Premiere Pro • After Effects • DaVinci Resolve • Color Grading</div>
+            <p>Crafting compelling visual stories with professional-grade editing and motion graphics.</p>
+            <div class="click-hint">Click to view details →</div>
         </div>
 
-        <!-- کارڈ 3: Graphic Design -->
-        <div class="card">
+        <!-- کارڈ 3 -->
+        <div class="card" onclick="openModal('design')">
             <h2>🎨 Graphic Design</h2>
-            <p>Creating impactful visual identities and marketing materials. Focused on clean typography, brand consistency, and user-centric design principles for both print and digital media.</p>
-            <div class="skills">Photoshop • Illustrator • Figma • Brand Identity</div>
+            <p>Creating impactful visual identities and marketing materials for digital platforms.</p>
+            <div class="click-hint">Click to view details →</div>
         </div>
-
     </div>
+
+    <!-- ماڈل (Pop-up) -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal(event)">&times;</span>
+            <h2 class="modal-title" id="mTitle"></h2>
+            <div class="modal-body" id="mBody"></div>
+            <div class="modal-skills" id="mSkills"></div>
+        </div>
+    </div>
+
+    <script>
+        // ہر کارڈ کی تفصیلی معلومات
+        const data = {
+            ai: {
+                title: "AI & Software Development",
+                body: "I specialize in creating software that integrates AI interaction and automated coding. My recent projects include building custom extensions for GitHub and developing intelligent web applications using Python and Flask. I am passionate about making complex technology accessible through clean code.",
+                skills: ["Python", "Flask", "Google Gemini API", "Automation", "GitHub Extensions"]
+            },
+            video: {
+                title: "Video Editing",
+                body: "With years of experience in post-production, I deliver high-quality video content for social media and corporate clients. My expertise includes advanced color grading, seamless transitions, sound design, and motion graphics that keep viewers engaged from start to finish.",
+                skills: ["Premiere Pro", "After Effects", "DaVinci Resolve", "Color Grading", "Motion Graphics"]
+            },
+            design: {
+                title: "Graphic Design",
+                body: "I create visually stunning designs that communicate brand messages effectively. From social media posts to complete brand identity systems, I focus on typography, color theory, and user-centric layouts to ensure every pixel serves a purpose.",
+                skills: ["Photoshop", "Illustrator", "Figma", "Brand Identity", "UI/UX Design"]
+            }
+        };
+
+        const overlay = document.getElementById('modalOverlay');
+        const mTitle = document.getElementById('mTitle');
+        const mBody = document.getElementById('mBody');
+        const mSkills = document.getElementById('mSkills');
+
+        function openModal(type) {
+            const info = data[type];
+            mTitle.innerText = info.title;
+            mBody.innerText = info.body;
+            
+            // Skills ٹیگز بنانا
+            mSkills.innerHTML = info.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
+            
+            overlay.classList.add('active');
+        }
+
+        function closeModal(e) {
+            if (e.target === overlay || e.target.classList.contains('close-btn')) {
+                overlay.classList.remove('active');
+            }
+        }
+    </script>
 
 </body>
 </html>
