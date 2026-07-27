@@ -3,119 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousaf - Professional Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Yousaf | AI Developer & Creative Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* بنیادی سیٹنگز */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
-        body { background-color: #f8fafc; color: #1e293b; line-height: 1.7; }
+        /* --- CORE VARIABLES & RESET --- */
+        :root {
+            --primary: #2563eb;
+            --secondary: #9333ea;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
         
-        /* ہیڈر / نیویگیشن */
+        /* --- NAVIGATION --- */
         nav { 
-            position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.9); 
-            backdrop-filter: blur(10px); z-index: 100; padding: 20px 0; 
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05); text-align: center;
+            position: fixed; top: 0; width: 100%; z-index: 1000; 
+            background: var(--glass); backdrop-filter: blur(12px); 
+            border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; transition: 0.3s;
         }
-        nav a { margin: 0 20px; text-decoration: none; color: #475569; font-weight: 600; transition: 0.3s; }
-        nav a:hover { color: #2563eb; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--dark); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-links a { margin-left: 30px; text-decoration: none; color: var(--gray); font-weight: 500; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        .cta-btn { 
+            background: var(--dark); color: white !important; padding: 10px 24px; 
+            border-radius: 50px; font-weight: 600; margin-left: 30px; 
+        }
 
-        /* ہیرو سیکشن (سب سے اوپر) */
+        /* --- HERO SECTION --- */
         .hero { 
-            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; 
-            text-align: center; padding: 20px; background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; 
+            text-align: center; padding: 120px 20px 80px; position: relative; overflow: hidden;
         }
-        .hero h1 { 
-            font-size: 4rem; font-weight: 800; margin-bottom: 20px; 
-            background: linear-gradient(90deg, #2563eb, #9333ea); 
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+            z-index: -1; animation: rotate 20s linear infinite;
         }
-        .hero p { font-size: 1.3rem; color: #64748b; max-width: 700px; margin-bottom: 40px; }
-        .btn { 
-            padding: 15px 40px; background: #2563eb; color: white; border-radius: 50px; 
-            text-decoration: none; font-weight: 600; transition: 0.3s; box-shadow: 0 10px 25px rgba(37,99,235,0.3);
-        }
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(37,99,235,0.4); }
-
-        /* مشترکہ سیکشن سٹائل */
-        section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
-        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 60px; color: #0f172a; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         
-        /* کارڈز گرڈ */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { 
-            background: white; padding: 40px; border-radius: 20px; 
-            box-shadow: 0 10px 40px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer;
+        .hero h1 { 
+            font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(37,99,235,0.1); }
-        .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #1e293b; }
-        .card p { color: #64748b; margin-bottom: 20px; }
+        .hero p { font-size: 1.25rem; color: var(--gray); max-width: 650px; margin: 0 auto 40px; }
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; }
+        .btn-primary { 
+            padding: 16px 36px; background: var(--primary); color: white; 
+            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; 
+            box-shadow: 0 10px 30px rgba(37,99,235,0.25);
+        }
+        .btn-secondary { 
+            padding: 16px 36px; background: white; color: var(--dark); border: 1px solid #e2e8f0; 
+            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; 
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.35); }
+        .btn-secondary:hover { border-color: var(--dark); }
 
-        /* فوٹر */
-        footer { background: #0f172a; color: white; text-align: center; padding: 50px 20px; margin-top: 50px; }
-        footer p { opacity: 0.7; }
+        /* --- SECTIONS COMMON --- */
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header h2 { font-size: 2.8rem; font-weight: 700; margin-bottom: 15px; letter-spacing: -1px; }
+        .section-header p { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* --- SERVICES GRID --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { 
+            background: white; padding: 45px 35px; border-radius: 24px; 
+            border: 1px solid #f1f5f9; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(37,99,235,0.08); }
+        .icon-box { 
+            width: 60px; height: 60px; background: #eff6ff; border-radius: 16px; 
+            display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 25px;
+        }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .service-card p { color: var(--gray); font-size: 0.95rem; }
+
+        /* --- PROJECTS --- */
+        .project-card { 
+            background: white; border-radius: 24px; overflow: hidden; 
+            border: 1px solid #f1f5f9; transition: 0.3s;
+        }
+        .project-img { height: 240px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: 600; }
+        .project-info { padding: 35px; }
+        .tags span { 
+            display: inline-block; background: #f8fafc; color: var(--primary); 
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-right: 8px; margin-top: 15px;
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-box { 
+            background: var(--dark); color: white; padding: 80px 40px; 
+            border-radius: 30px; text-align: center; position: relative; overflow: hidden;
+        }
+        .contact-box h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .contact-box p { opacity: 0.8; margin-bottom: 40px; }
+        footer { text-align: center; padding: 40px; color: var(--gray); font-size: 0.9rem; border-top: 1px solid #e2e8f0; margin-top: 50px; }
+
+        /* --- ANIMATIONS ON SCROLL --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            nav a { margin: 0 10px; font-size: 0.9rem; }
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Mobile menu simplified for this demo */
+            section { padding: 60px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- نیویگیشن -->
+    <!-- Navigation -->
     <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <div class="nav-container">
+            <a href="#" class="logo">Yousaf.</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Work</a>
+                <a href="#contact" class="cta-btn">Hire Me</a>
+            </div>
+        </div>
     </nav>
 
-    <!-- ہیرو سیکشن -->
-    <div class="hero" id="home">
-        <h1>Hi, I'm Yousaf</h1>
-        <p>I am an AI Content Creator, Video Editor, and Software Developer passionate about building intelligent tools and creating stunning visual stories.</p>
-        <a href="#services" class="btn">View My Work</a>
-    </div>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="reveal active">
+            <h1>Hi, I'm Yousaf.<br>I Build Digital Futures.</h1>
+            <p>An AI Content Creator, Video Editor, and Software Developer dedicated to crafting intelligent tools and stunning visual experiences.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">View My Work</a>
+                <a href="#contact" class="btn-secondary">Contact Me</a>
+            </div>
+        </div>
+    </header>
 
     <!-- About Section -->
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div style="text-align: center; max-width: 800px; margin: 0 auto; color: #475569; font-size: 1.1rem;">
-            <p>Welcome to my digital space! I combine creativity with technology to deliver exceptional results. Whether it's coding complex automation scripts or editing high-end video content, I bring precision and passion to every project. My goal is to help brands and individuals stand out in the digital world.</p>
+    <section id="about" class="reveal">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p>Bridging the gap between creative design and technical innovation.</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; color: var(--gray); font-size: 1.1rem;">
+            <p>I am a multi-disciplinary creator based in Pakistan. With expertise spanning AI automation, high-end video production, and graphic design, I help brands tell their stories through technology. My mission is to create software that feels human and designs that drive results.</p>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services">
-        <h2 class="section-title">What I Do</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>🤖 AI Development</h3>
-                <p>Building custom AI extensions and automated coding tools using Python and Google Gemini API.</p>
+    <section id="services" class="reveal">
+        <div class="section-header">
+            <h2>My Expertise</h2>
+            <p>Comprehensive solutions tailored to your digital needs.</p>
+        </div>
+        <div class="grid-3">
+            <div class="service-card">
+                <div class="icon-box">🤖</div>
+                <h3>AI Development</h3>
+                <p>Custom Python automation, GitHub extensions, and integrating Google Gemini API for smart coding assistants.</p>
             </div>
-            <div class="card">
-                <h3>🎬 Video Editing</h3>
-                <p>Professional post-production including color grading, motion graphics, and sound design.</p>
+            <div class="service-card">
+                <div class="icon-box"></div>
+                <h3>Video Editing</h3>
+                <p>Cinematic storytelling, color grading, motion graphics, and sound design for YouTube and corporate clients.</p>
             </div>
-            <div class="card">
-                <h3>🎨 Graphic Design</h3>
-                <p>Creating brand identities, social media visuals, and UI/UX designs that engage audiences.</p>
+            <div class="service-card">
+                <div class="icon-box">🎨</div>
+                <h3>Graphic Design</h3>
+                <p>Brand identity systems, social media visuals, and UI/UX design focused on user engagement and clarity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+            <p>A selection of my recent work across different domains.</p>
+        </div>
+        <div class="grid-3">
+            <div class="project-card">
+                <div class="project-img">AI Code Generator Preview</div>
+                <div class="project-info">
+                    <h3>Yousaf AI Code Generator</h3>
+                    <p style="color:var(--gray); font-size:0.9rem; margin-top:10px;">A Flask-based web app that generates clean HTML/CSS code using Google Gemini API.</p>
+                    <div class="tags"><span>Python</span><span>Flask</span><span>Gemini API</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">Portfolio Website V2</div>
+                <div class="project-info">
+                    <h3>Professional Portfolio</h3>
+                    <p style="color:var(--gray); font-size:0.9rem; margin-top:10px;">A modern, responsive personal website built with pure HTML/CSS and deployed on GitHub Pages.</p>
+                    <div class="tags"><span>HTML5</span><span>CSS3</span><span>GitHub Pages</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">Brand Identity Case Study</div>
+                <div class="project-info">
+                    <h3>Tech Brand Rebranding</h3>
+                    <p style="color:var(--gray); font-size:0.9rem; margin-top:10px;">Complete visual identity overhaul including logo, typography, and social media kit.</p>
+                    <div class="tags"><span>Illustrator</span><span>Figma</span><span>Branding</span></div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" style="text-align: center;">
-        <h2 class="section-title">Let's Connect</h2>
-        <p style="color: #64748b; margin-bottom: 30px;">Ready to start a project? Feel free to reach out!</p>
-        <a href="mailto:yousaf@example.com" class="btn">Send Email</a>
+    <section id="contact" class="reveal">
+        <div class="contact-box">
+            <h2>Let's Create Something Amazing</h2>
+            <p>Have a project in mind? I'm always open to discussing new opportunities.</p>
+            <a href="mailto:yousaf@example.com" class="btn-primary" style="background:white; color:var(--dark);">Get In Touch</a>
+        </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Yousaf. All Rights Reserved.</p>
+        <p>&copy; 2026 Yousaf. Crafted with precision and passion.</p>
     </footer>
+
+    <script>
+        // Scroll Animation Logic
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
