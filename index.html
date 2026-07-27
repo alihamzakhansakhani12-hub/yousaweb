@@ -3,287 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousaf | Cyberpunk Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <title>Yousaf - Professional Portfolio</title>
     <style>
-        :root {
-            --neon-blue: #00f3ff;
-            --neon-pink: #bc13fe;
-            --bg-dark: #050505;
-            --card-bg: rgba(10, 10, 20, 0.6);
-            --text-main: #ffffff;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-dark);
-            background-image: 
-                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            color: var(--text-main);
-            font-family: 'Rajdhani', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* Scanline Effect */
-        .scanlines {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
-            background-size: 100% 4px; pointer-events: none; z-index: 999; opacity: 0.3;
-        }
-
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
-
-        /* Header */
-        header { padding: 30px 0; text-align: center; border-bottom: 1px solid rgba(0, 243, 255, 0.1); }
-        nav ul { display: flex; justify-content: center; gap: 30px; list-style: none; margin-top: 20px; }
-        nav a { color: var(--text-main); text-decoration: none; font-weight: 700; letter-spacing: 2px; transition: 0.3s; }
-        nav a:hover { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
-
-        /* 3D FOOTBALL LOGO SECTION */
-        .hero {
-            height: 500px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            perspective: 1000px;
+        /* بنیادی سیٹنگز */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        
+        /* ہیڈر سیکشن */
+        header { 
+            background: #fff; 
+            padding: 40px 20px; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
             margin-bottom: 50px;
         }
+        header h1 { font-size: 3rem; color: #1a1a1a; letter-spacing: 1px; margin-bottom: 10px; }
+        header p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
-        .ball-container {
-            width: 200px; height: 200px;
-            position: relative;
-            transform-style: preserve-3d;
-            animation: spinBall 10s linear infinite;
+        /* کارڈز کا کنٹینر */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* کارڈ کا ڈیزائن */
+        .card { 
+            background: #fff; 
+            padding: 35px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #2563eb; /* پروفیشنل بلیو بار */
         }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card h2 { font-size: 1.5rem; margin-bottom: 15px; color: #1a1a1a; }
+        .card p { color: #555; font-size: 0.95rem; margin-bottom: 15px; }
+        .skills { font-size: 0.85rem; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 
-        @keyframes spinBall {
-            0% { transform: rotateX(0deg) rotateY(0deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg); }
-        }
-
-        .face {
-            position: absolute; width: 200px; height: 200px;
-            background: rgba(0, 243, 255, 0.05);
-            border: 2px solid var(--neon-blue);
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2rem; font-weight: 900;
-            color: var(--neon-blue);
-            text-shadow: 0 0 15px var(--neon-blue);
-            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.2);
-            backface-visibility: visible;
-        }
-
-        /* Creating the cube faces to simulate rotation */
-        .front  { transform: translateZ(100px); }
-        .back   { transform: rotateY(180deg) translateZ(100px); }
-        .right  { transform: rotateY(90deg) translateZ(100px); }
-        .left   { transform: rotateY(-90deg) translateZ(100px); }
-        .top    { transform: rotateX(90deg) translateZ(100px); }
-        .bottom { transform: rotateX(-90deg) translateZ(100px); }
-
-        .hero-text {
-            margin-top: 40px; text-align: center;
-        }
-        .hero-text h2 { font-size: 1.5rem; color: var(--neon-pink); letter-spacing: 3px; margin-bottom: 10px; }
-        .hero-text p { color: #aaa; max-width: 600px; margin: 0 auto; }
-
-        /* CYBERPUNK CARDS STYLE */
-        .section-title {
-            text-align: center; font-family: 'Orbitron', sans-serif;
-            font-size: 2.5rem; margin: 80px 0 50px;
-            color: white; text-transform: uppercase;
-            text-shadow: 2px 2px 0px var(--neon-pink), -2px -2px 0px var(--neon-blue);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            padding-bottom: 100px;
-        }
-
-        .cyber-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            padding: 30px;
-            position: relative;
-            transition: all 0.4s ease;
-            clip-path: polygon(
-                20px 0, 100% 0, 100% calc(100% - 20px), 
-                calc(100% - 20px) 100%, 0 100%, 0 20px
-            );
-        }
-
-        .cyber-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(0,243,255,0.1), transparent);
-            opacity: 0; transition: 0.4s;
-        }
-
-        .cyber-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--neon-pink);
-            box-shadow: 0 0 30px rgba(188, 19, 254, 0.2);
-        }
-
-        .cyber-card:hover::before { opacity: 1; }
-
-        .card-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
-        
-        .cyber-card h3 {
-            font-family: 'Orbitron', sans-serif; font-size: 1.5rem;
-            margin-bottom: 15px; color: var(--neon-blue);
-        }
-
-        .cyber-card p { color: #ccc; line-height: 1.6; margin-bottom: 20px; }
-
-        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-        .tag {
-            padding: 5px 12px; border: 1px solid var(--neon-pink);
-            color: var(--neon-pink); font-size: 0.8rem; font-weight: bold;
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: rgba(0,0,0,0.8); border-top: 1px solid var(--neon-blue);
-            padding: 80px 0; text-align: center;
-        }
-        .btn-cyber {
-            display: inline-block; padding: 15px 40px;
-            background: transparent; border: 2px solid var(--neon-blue);
-            color: var(--neon-blue); font-family: 'Orbitron'; font-weight: bold;
-            text-decoration: none; margin-top: 30px; transition: 0.3s;
-            text-transform: uppercase; letter-spacing: 2px;
-        }
-        .btn-cyber:hover {
-            background: var(--neon-blue); color: black;
-            box-shadow: 0 0 20px var(--neon-blue);
-        }
-
-        footer { text-align: center; padding: 30px; color: #555; font-size: 0.9rem; }
-
+        /* موبائل کے لیے ریسپانسو */
         @media (max-width: 768px) {
-            .ball-container { width: 150px; height: 150px; }
-            .face { width: 150px; height: 150px; font-size: 1.5rem; }
-            .front { transform: translateZ(75px); }
-            .back { transform: rotateY(180deg) translateZ(75px); }
-            .right { transform: rotateY(90deg) translateZ(75px); }
-            .left { transform: rotateY(-90deg) translateZ(75px); }
-            .top { transform: rotateX(90deg) translateZ(75px); }
-            .bottom { transform: rotateX(-90deg) translateZ(75px); }
+            header h1 { font-size: 2.2rem; }
+            .container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="scanlines"></div>
-
+    <!-- ہیڈر: آپ کا نام -->
     <header>
-        <div class="container">
-            <nav>
-                <ul>
-                    <li><a href="#services">SERVICES</a></li>
-                    <li><a href="#projects">PROJECTS</a></li>
-                    <li><a href="#contact">CONTACT</a></li>
-                </ul>
-            </nav>
-        </div>
+        <h1>Yousaf</h1>
+        <p>AI Content Creator | Video Editor | Graphic Designer | Software Developer</p>
     </header>
 
-    <!-- 3D ROTATING LOGO -->
-    <section class="hero">
-        <div class="ball-container">
-            <div class="face front">YOUSAF</div>
-            <div class="face back">DEV</div>
-            <div class="face right">AI</div>
-            <div class="face left">PRO</div>
-            <div class="face top">WEB</div>
-            <div class="face bottom">2026</div>
-        </div>
-        <div class="hero-text">
-            <h2>SYSTEM ONLINE</h2>
-            <p>Web Developer • AI Creator • Video Editor • Graphic Designer</p>
-        </div>
-    </section>
-
+    <!-- کارڈز سیکشن -->
     <div class="container">
-        <!-- SERVICES -->
-        <h2 class="section-title" id="services">My Services</h2>
-        <div class="grid">
-            <div class="cyber-card">
-                <span class="card-icon">💻</span>
-                <h3>Web Development</h3>
-                <p>Building high-performance websites with modern code and responsive designs.</p>
-                <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JS</span></div>
-            </div>
-            <div class="cyber-card">
-                <span class="card-icon">🤖</span>
-                <h3>AI Content</h3>
-                <p>Leveraging artificial intelligence to create scripts, blogs, and social media copy.</p>
-                <div class="tags"><span class="tag">Prompting</span><span class="tag">Copywriting</span></div>
-            </div>
-            <div class="cyber-card">
-                <span class="card-icon">🎬</span>
-                <h3>Video Editing</h3>
-                <p>Professional cuts, transitions, and color grading for YouTube and ads.</p>
-                <div class="tags"><span class="tag">Premiere</span><span class="tag">DaVinci</span></div>
-            </div>
-            <div class="cyber-card">
-                <span class="card-icon">🎨</span>
-                <h3>Graphic Design</h3>
-                <p>Creating stunning visuals, logos, and brand identities that stand out.</p>
-                <div class="tags"><span class="tag">Photoshop</span><span class="tag">Illustrator</span></div>
-            </div>
+        
+        <!-- کارڈ 1: AI Development -->
+        <div class="card">
+            <h2>🤖 AI & Software Development</h2>
+            <p>Building intelligent tools that integrate AI interaction with automated coding. Specialized in creating extensions and software solutions that enhance productivity through machine learning.</p>
+            <div class="skills">Python • Flask • Google Gemini API • Automation</div>
         </div>
 
-        <!-- PROJECTS -->
-        <h2 class="section-title" id="projects">Featured Work</h2>
-        <div class="grid">
-            <div class="cyber-card">
-                <span class="card-icon">⚡</span>
-                <h3>System Manager Pro</h3>
-                <p>A Windows-inspired dashboard with real-time system monitoring.</p>
-                <div class="tags"><span class="tag">Dashboard</span></div>
-            </div>
-            <div class="cyber-card">
-                <span class="card-icon"></span>
-                <h3>AI Blog Series</h3>
-                <p>30+ tech articles generated using advanced AI workflows.</p>
-                <div class="tags"><span class="tag">Content</span></div>
-            </div>
-            <div class="cyber-card">
-                <span class="card-icon">🎥</span>
-                <h3>YouTube Edits</h3>
-                <p>High-retention editing style for growing content creators.</p>
-                <div class="tags"><span class="tag">Editing</span></div>
-            </div>
-            <div class="cyber-card">
-                <span class="card-icon">🖌️</span>
-                <h3>Brand Identity</h3>
-                <p>Complete visual overhaul for a startup including logo and kit.</p>
-                <div class="tags"><span class="tag">Branding</span></div>
-            </div>
+        <!-- کارڈ 2: Video Editing -->
+        <div class="card">
+            <h2>🎬 Video Editing</h2>
+            <p>Crafting compelling visual stories with professional-grade editing. Expertise in color grading, motion graphics, and sound design to deliver high-quality content for digital platforms.</p>
+            <div class="skills">Premiere Pro • After Effects • DaVinci Resolve • Color Grading</div>
         </div>
+
+        <!-- کارڈ 3: Graphic Design -->
+        <div class="card">
+            <h2>🎨 Graphic Design</h2>
+            <p>Creating impactful visual identities and marketing materials. Focused on clean typography, brand consistency, and user-centric design principles for both print and digital media.</p>
+            <div class="skills">Photoshop • Illustrator • Figma • Brand Identity</div>
+        </div>
+
     </div>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title" style="margin: 0 0 20px;">Ready to Collaborate?</h2>
-            <p style="color: #aaa;">Let's build something extraordinary together.</p>
-            <a href="mailto:yousaf.dev@example.com" class="btn-cyber">Initiate Contact</a>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Yousaf Developer. All Systems Operational.</p>
-    </footer>
 
 </body>
 </html>
