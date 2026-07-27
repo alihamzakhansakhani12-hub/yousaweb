@@ -46,6 +46,15 @@
         }
         @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         
+        /* پروفائل تصویر کا اسٹائل */
+        .profile-img {
+            width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
+            margin-bottom: 30px; border: 5px solid white;
+            box-shadow: 0 15px 40px rgba(37,99,235,0.2);
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover { transform: scale(1.05); }
+
         .hero h1 { 
             font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px;
             background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
@@ -112,8 +121,9 @@
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.8rem; }
-            .nav-links { display: none; } /* Mobile menu simplified for this demo */
+            .nav-links { display: none; }
             section { padding: 60px 20px; }
+            .profile-img { width: 130px; height: 130px; }
         }
     </style>
 </head>
@@ -135,6 +145,9 @@
     <!-- Hero Section -->
     <header class="hero">
         <div class="reveal active">
+            <!-- ⚠️ یہاں اپنی تصویر کا نام لکھیں -->
+            <img src="profile.jpg" alt="Yousaf Profile" class="profile-img">
+            
             <h1>Hi, I'm Yousaf.<br>I Build Digital Futures.</h1>
             <p>An AI Content Creator, Video Editor, and Software Developer dedicated to crafting intelligent tools and stunning visual experiences.</p>
             <div class="hero-buttons">
@@ -168,7 +181,7 @@
                 <p>Custom Python automation, GitHub extensions, and integrating Google Gemini API for smart coding assistants.</p>
             </div>
             <div class="service-card">
-                <div class="icon-box"></div>
+                <div class="icon-box">🎬</div>
                 <h3>Video Editing</h3>
                 <p>Cinematic storytelling, color grading, motion graphics, and sound design for YouTube and corporate clients.</p>
             </div>
