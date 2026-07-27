@@ -46,7 +46,6 @@
         }
         @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         
-        /* پروفائل تصویر کا اسٹائل */
         .profile-img {
             width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
             margin-bottom: 30px; border: 5px solid white;
@@ -65,11 +64,11 @@
         .btn-primary { 
             padding: 16px 36px; background: var(--primary); color: white; 
             border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; 
-            box-shadow: 0 10px 30px rgba(37,99,235,0.25);
+            box-shadow: 0 10px 30px rgba(37,99,235,0.25); cursor: pointer; border: none;
         }
         .btn-secondary { 
             padding: 16px 36px; background: white; color: var(--dark); border: 1px solid #e2e8f0; 
-            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; 
+            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; cursor: pointer;
         }
         .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.35); }
         .btn-secondary:hover { border-color: var(--dark); }
@@ -85,6 +84,7 @@
         .service-card { 
             background: white; padding: 45px 35px; border-radius: 24px; 
             border: 1px solid #f1f5f9; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; position: relative;
         }
         .service-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(37,99,235,0.08); }
         .icon-box { 
@@ -93,6 +93,41 @@
         }
         .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
         .service-card p { color: var(--gray); font-size: 0.95rem; }
+        .click-hint {
+            margin-top: 20px; font-size: 0.85rem; color: var(--primary); font-weight: 600;
+            display: flex; align-items: center; gap: 5px; opacity: 0.8;
+        }
+
+        /* --- MODAL (POP-UP) STYLES --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+            opacity: 0; transition: opacity 0.3s ease; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: white; width: 100%; max-width: 650px; padding: 50px;
+            border-radius: 24px; position: relative; transform: scale(0.9); transition: transform 0.3s ease;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        
+        .close-btn {
+            position: absolute; top: 20px; right: 25px; font-size: 2rem;
+            cursor: pointer; color: var(--gray); transition: color 0.2s; line-height: 1;
+        }
+        .close-btn:hover { color: var(--dark); }
+        
+        .modal-title { font-size: 2rem; margin-bottom: 20px; color: var(--dark); font-weight: 700; }
+        .modal-body { color: #475569; line-height: 1.8; font-size: 1.05rem; margin-bottom: 30px; }
+        .modal-skills-title { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .skill-tag {
+            display: inline-block; background: #eff6ff; color: var(--primary);
+            padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+            margin-right: 8px; margin-bottom: 8px;
+        }
 
         /* --- PROJECTS --- */
         .project-card { 
@@ -124,6 +159,8 @@
             .nav-links { display: none; }
             section { padding: 60px 20px; }
             .profile-img { width: 130px; height: 130px; }
+            .modal-content { padding: 30px 20px; }
+            .modal-title { font-size: 1.6rem; }
         }
     </style>
 </head>
@@ -168,27 +205,30 @@
         </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- Services Section (Clickable Cards) -->
     <section id="services" class="reveal">
         <div class="section-header">
             <h2>My Expertise</h2>
-            <p>Comprehensive solutions tailored to your digital needs.</p>
+            <p>Click on any card below to view detailed information about my skills and experience.</p>
         </div>
         <div class="grid-3">
-            <div class="service-card">
+            <div class="service-card" onclick="openModal('ai')">
                 <div class="icon-box">🤖</div>
                 <h3>AI Development</h3>
                 <p>Custom Python automation, GitHub extensions, and integrating Google Gemini API for smart coding assistants.</p>
+                <div class="click-hint">Click to learn more →</div>
             </div>
-            <div class="service-card">
-                <div class="icon-box">🎬</div>
+            <div class="service-card" onclick="openModal('video')">
+                <div class="icon-box"></div>
                 <h3>Video Editing</h3>
                 <p>Cinematic storytelling, color grading, motion graphics, and sound design for YouTube and corporate clients.</p>
+                <div class="click-hint">Click to learn more →</div>
             </div>
-            <div class="service-card">
+            <div class="service-card" onclick="openModal('design')">
                 <div class="icon-box">🎨</div>
                 <h3>Graphic Design</h3>
                 <p>Brand identity systems, social media visuals, and UI/UX design focused on user engagement and clarity.</p>
+                <div class="click-hint">Click to learn more →</div>
             </div>
         </div>
     </section>
@@ -240,6 +280,17 @@
         <p>&copy; 2026 Yousaf. Crafted with precision and passion.</p>
     </footer>
 
+    <!-- MODAL POP-UP STRUCTURE -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal(event)">&times;</span>
+            <h2 class="modal-title" id="mTitle"></h2>
+            <div class="modal-body" id="mBody"></div>
+            <div class="modal-skills-title">Key Skills & Tools</div>
+            <div id="mSkills"></div>
+        </div>
+    </div>
+
     <script>
         // Scroll Animation Logic
         window.addEventListener('scroll', reveal);
@@ -254,6 +305,54 @@
                 }
             }
         }
+
+        // Modal Data & Logic
+        const modalData = {
+            ai: {
+                title: " AI & Software Development",
+                body: "I specialize in building intelligent software solutions that bridge the gap between complex AI models and everyday usability. My work focuses on creating custom Python automation scripts, developing browser extensions for GitHub, and integrating Google Gemini API to build smart coding assistants. I believe in writing clean, efficient code that solves real-world problems.",
+                skills: ["Python", "Flask Framework", "Google Gemini API", "Automation Scripts", "GitHub Extensions", "REST APIs"]
+            },
+            video: {
+                title: " Professional Video Editing",
+                body: "With extensive experience in post-production, I craft compelling visual narratives that captivate audiences. My expertise spans cinematic storytelling, advanced color grading, seamless transitions, motion graphics, and professional sound design. I have worked with diverse clients ranging from YouTube creators to corporate brands, delivering high-quality content that drives engagement.",
+                skills: ["Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Color Grading", "Motion Graphics", "Sound Design"]
+            },
+            design: {
+                title: "🎨 Graphic & UI/UX Design",
+                body: "I create visually stunning designs that communicate brand messages effectively and drive user action. From complete brand identity systems to social media visuals and UI/UX interfaces, I focus on typography, color theory, and user-centric layouts. Every pixel is placed with purpose to ensure maximum impact and clarity across both print and digital platforms.",
+                skills: ["Adobe Photoshop", "Illustrator", "Figma", "Brand Identity", "UI/UX Design", "Social Media Graphics"]
+            }
+        };
+
+        const overlay = document.getElementById('modalOverlay');
+        const mTitle = document.getElementById('mTitle');
+        const mBody = document.getElementById('mBody');
+        const mSkills = document.getElementById('mSkills');
+
+        function openModal(type) {
+            const info = modalData[type];
+            mTitle.innerText = info.title;
+            mBody.innerText = info.body;
+            mSkills.innerHTML = info.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal(e) {
+            if (e.target === overlay || e.target.classList.contains('close-btn')) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
     </script>
 
 </body>
