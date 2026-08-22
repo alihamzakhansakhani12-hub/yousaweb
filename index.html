@@ -1,359 +1,1050 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousaf | AI Developer & Creative Designer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* --- CORE VARIABLES & RESET --- */
-        :root {
-            --primary: #2563eb;
-            --secondary: #9333ea;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --gray: #64748b;
-            --glass: rgba(255, 255, 255, 0.85);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        body { background-color: var(--light); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
-        
-        /* --- NAVIGATION --- */
-        nav { 
-            position: fixed; top: 0; width: 100%; z-index: 1000; 
-            background: var(--glass); backdrop-filter: blur(12px); 
-            border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; transition: 0.3s;
-        }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
-        .logo { font-size: 1.5rem; font-weight: 800; color: var(--dark); text-decoration: none; letter-spacing: -0.5px; }
-        .nav-links a { margin-left: 30px; text-decoration: none; color: var(--gray); font-weight: 500; transition: 0.3s; font-size: 0.95rem; }
-        .nav-links a:hover { color: var(--primary); }
-        .cta-btn { 
-            background: var(--dark); color: white !important; padding: 10px 24px; 
-            border-radius: 50px; font-weight: 600; margin-left: 30px; 
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yousaf — AI Developer &amp; Creative Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16130f;
+    --ink-soft:#1e1a14;
+    --paper:#f1e9d8;
+    --paper-dim:#c9bfa9;
+    --wheat:#c9a227;
+    --wheat-bright:#e0bc4a;
+    --clay:#8b5e34;
+    --circuit:#49d3c7;
+    --line: rgba(241,233,216,0.12);
+    --line-strong: rgba(241,233,216,0.22);
+    --radius: 2px;
+    --max: 1120px;
+  }
 
-        /* --- HERO SECTION --- */
-        .hero { 
-            min-height: 100vh; display: flex; align-items: center; justify-content: center; 
-            text-align: center; padding: 120px 20px 80px; position: relative; overflow: hidden;
-        }
-        .hero::before {
-            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
-            z-index: -1; animation: rotate 20s linear infinite;
-        }
-        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        
-        .profile-img {
-            width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
-            margin-bottom: 30px; border: 5px solid white;
-            box-shadow: 0 15px 40px rgba(37,99,235,0.2);
-            transition: transform 0.3s ease;
-        }
-        .profile-img:hover { transform: scale(1.05); }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', -apple-system, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--wheat); color:var(--ink); }
 
-        .hero h1 { 
-            font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px;
-            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .hero p { font-size: 1.25rem; color: var(--gray); max-width: 650px; margin: 0 auto 40px; }
-        .hero-buttons { display: flex; gap: 15px; justify-content: center; }
-        .btn-primary { 
-            padding: 16px 36px; background: var(--primary); color: white; 
-            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; 
-            box-shadow: 0 10px 30px rgba(37,99,235,0.25); cursor: pointer; border: none;
-        }
-        .btn-secondary { 
-            padding: 16px 36px; background: white; color: var(--dark); border: 1px solid #e2e8f0; 
-            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; cursor: pointer;
-        }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.35); }
-        .btn-secondary:hover { border-color: var(--dark); }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
 
-        /* --- SECTIONS COMMON --- */
-        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 70px; }
-        .section-header h2 { font-size: 2.8rem; font-weight: 700; margin-bottom: 15px; letter-spacing: -1px; }
-        .section-header p { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
 
-        /* --- SERVICES GRID --- */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-        .service-card { 
-            background: white; padding: 45px 35px; border-radius: 24px; 
-            border: 1px solid #f1f5f9; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer; position: relative;
-        }
-        .service-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(37,99,235,0.08); }
-        .icon-box { 
-            width: 60px; height: 60px; background: #eff6ff; border-radius: 16px; 
-            display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 25px;
-        }
-        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
-        .service-card p { color: var(--gray); font-size: 0.95rem; }
-        .click-hint {
-            margin-top: 20px; font-size: 0.85rem; color: var(--primary); font-weight: 600;
-            display: flex; align-items: center; gap: 5px; opacity: 0.8;
-        }
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
 
-        /* --- MODAL (POP-UP) STYLES --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
-            display: none; justify-content: center; align-items: center; z-index: 2000;
-            opacity: 0; transition: opacity 0.3s ease; padding: 20px;
-        }
-        .modal-overlay.active { display: flex; opacity: 1; }
-        
-        .modal-content {
-            background: white; width: 100%; max-width: 650px; padding: 50px;
-            border-radius: 24px; position: relative; transform: scale(0.9); transition: transform 0.3s ease;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
-        }
-        .modal-overlay.active .modal-content { transform: scale(1); }
-        
-        .close-btn {
-            position: absolute; top: 20px; right: 25px; font-size: 2rem;
-            cursor: pointer; color: var(--gray); transition: color 0.2s; line-height: 1;
-        }
-        .close-btn:hover { color: var(--dark); }
-        
-        .modal-title { font-size: 2rem; margin-bottom: 20px; color: var(--dark); font-weight: 700; }
-        .modal-body { color: #475569; line-height: 1.8; font-size: 1.05rem; margin-bottom: 30px; }
-        .modal-skills-title { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
-        .skill-tag {
-            display: inline-block; background: #eff6ff; color: var(--primary);
-            padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
-            margin-right: 8px; margin-bottom: 8px;
-        }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--circuit);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--circuit);
+    display:inline-block;
+  }
 
-        /* --- PROJECTS --- */
-        .project-card { 
-            background: white; border-radius: 24px; overflow: hidden; 
-            border: 1px solid #f1f5f9; transition: 0.3s;
-        }
-        .project-img { height: 240px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: 600; }
-        .project-info { padding: 35px; }
-        .tags span { 
-            display: inline-block; background: #f8fafc; color: var(--primary); 
-            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-right: 8px; margin-top: 15px;
-        }
+  :focus-visible{
+    outline:2px solid var(--circuit);
+    outline-offset:3px;
+  }
 
-        /* --- CONTACT & FOOTER --- */
-        .contact-box { 
-            background: var(--dark); color: white; padding: 80px 40px; 
-            border-radius: 30px; text-align: center; position: relative; overflow: hidden;
-        }
-        .contact-box h2 { font-size: 2.5rem; margin-bottom: 20px; }
-        .contact-box p { opacity: 0.8; margin-bottom: 40px; }
-        footer { text-align: center; padding: 40px; color: var(--gray); font-size: 0.9rem; border-top: 1px solid #e2e8f0; margin-top: 50px; }
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(22,19,15,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:21px; font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .brand em{ color:var(--wheat); font-style:normal; }
 
-        /* --- ANIMATIONS ON SCROLL --- */
-        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+  .nav-links{ display:flex; gap:36px; font-size:14.5px; }
+  .nav-links a{
+    position:relative; color:var(--paper-dim);
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-6px;
+    height:1px; background:var(--wheat);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{ transform:scaleX(1); }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.8rem; }
-            .nav-links { display: none; }
-            section { padding: 60px 20px; }
-            .profile-img { width: 130px; height: 130px; }
-            .modal-content { padding: 30px 20px; }
-            .modal-title { font-size: 1.6rem; }
-        }
-    </style>
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    border:1px solid var(--line-strong);
+    padding:9px 18px;
+    letter-spacing:0.04em;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{ border-color:var(--wheat); color:var(--wheat-bright); }
+
+  .nav-toggle{ display:none; background:none; border:0; color:var(--paper); font-size:24px; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 66px);
+    margin:18px 0 22px;
+  }
+  .hero h1 .accent{
+    font-style:italic;
+    font-weight:400;
+    color:var(--wheat);
+  }
+  .hero p.lede{
+    font-size:18px;
+    color:var(--paper-dim);
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .btn-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px;
+    font-size:14.5px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.03em;
+    border:1px solid transparent;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{ background:var(--wheat); color:var(--ink); }
+  .btn-primary:hover{ background:var(--wheat-bright); transform:translateY(-2px); }
+  .btn-ghost{ border-color:var(--line-strong); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--circuit); color:var(--circuit); transform:translateY(-2px); }
+
+  /* signature: field-to-circuit line art */
+  .signature{ width:100%; height:auto; }
+  .signature path{ fill:none; stroke-linecap:round; }
+  .furrow{ stroke:var(--clay); stroke-width:1.4; opacity:.85; }
+  .furrow-b{ stroke:var(--wheat); stroke-width:1.4; opacity:.55; }
+  .trace{ stroke:var(--circuit); stroke-width:1.4; }
+  .node{ fill:var(--circuit); }
+
+  .hero-divider{
+    margin-top:86px;
+    opacity:.9;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .node{ animation: pulse 2.8s ease-in-out infinite; }
+    @keyframes pulse{
+      0%,100%{ opacity:.4; }
+      50%{ opacity:1; }
+    }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:104px 0; border-top:1px solid var(--line); }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(30px,3.6vw,42px); margin-top:16px; }
+  .section-head p{ color:var(--paper-dim); margin-top:14px; font-size:16.5px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.7fr 1.3fr;
+    gap:64px;
+  }
+  .about-mark{
+    font-family:'Fraunces', serif;
+    font-size:120px;
+    line-height:1;
+    color:transparent;
+    -webkit-text-stroke:1px var(--line-strong);
+  }
+  .about-body p{ font-size:18px; color:var(--paper-dim); max-width:62ch; }
+  .about-body p + p{ margin-top:18px; }
+  .about-body strong{ color:var(--paper); font-weight:500; }
+
+  /* ---------- VISION ---------- */
+  .vision{ background:var(--ink-soft); }
+  .vision-grid{
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:64px;
+    align-items:start;
+  }
+  .vision-copy p{ font-size:18px; color:var(--paper-dim); max-width:56ch; }
+  .vision-copy p + p{ margin-top:18px; }
+  .vision-copy strong{ color:var(--paper); font-weight:500; }
+  .vision-copy .flag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--circuit);
+    margin-top:28px; padding-top:20px;
+    border-top:1px solid var(--line);
+  }
+
+  .pillars{ display:flex; flex-direction:column; }
+  .pillar{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:20px;
+    padding:24px 0;
+    border-top:1px solid var(--line);
+  }
+  .pillar:last-child{ border-bottom:1px solid var(--line); }
+  .pillar .pnum{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--wheat);
+    font-size:13px;
+    padding-top:4px;
+  }
+  .pillar h3{ font-size:19px; font-weight:500; margin-bottom:6px; }
+  .pillar p{ color:var(--paper-dim); font-size:14.5px; max-width:44ch; }
+
+  /* ---------- MOTION LAYER ---------- */
+  .scroll-progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--clay), var(--wheat), var(--circuit));
+    z-index:200;
+  }
+  .cursor-glow{
+    position:fixed; top:0; left:0; width:220px; height:220px;
+    pointer-events:none; z-index:5;
+    background:radial-gradient(circle, rgba(73,211,199,0.10), transparent 70%);
+    transform:translate(-110px,-110px);
+    display:none;
+  }
+  @media (hover:hover) and (pointer:fine){ .cursor-glow{ display:block; } }
+
+  .glow-blob{
+    position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,39,0.16), transparent 65%);
+    top:-120px; right:-100px; z-index:0; pointer-events:none;
+  }
+
+  .particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .float-particle{
+    position:absolute; bottom:0; width:4px; height:4px; border-radius:50%;
+    background:var(--wheat); opacity:0;
+  }
+
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; padding:16px 0;
+    background:var(--ink-soft);
+  }
+  .marquee-track{
+    display:flex; width:max-content; gap:0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--paper-dim);
+  }
+  .marquee-track span{ padding:0 22px; display:flex; align-items:center; gap:22px; white-space:nowrap; }
+  .marquee-track span::after{ content:"•"; color:var(--circuit); }
+
+  .walker-strip{ position:relative; height:60px; margin-top:10px; overflow:hidden; }
+  .walker{ position:absolute; bottom:0; }
+
+  .skill-bar{
+    margin-top:14px;
+    height:3px; width:100%;
+    background:var(--line-strong);
+    position:relative;
+    overflow:hidden;
+  }
+  .skill-bar span{
+    position:absolute; left:0; top:0; bottom:0;
+    width:0%;
+    background:var(--wheat);
+  }
+  .skill-label{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--paper-dim); margin-top:18px;
+  }
+
+  .tilt{ will-change:transform; }
+
+  /* ---------- STORY (stick-figure strip) ---------- */
+  .story{ padding-top:96px; }
+  .story-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .story-panel{
+    background:var(--ink);
+    padding:26px 20px 30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    transition:background .25s ease;
+  }
+  .story-panel:hover{ background:var(--ink-soft); }
+  .story-panel .plabel{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--wheat);
+    margin-bottom:14px;
+  }
+  .story-panel.china .plabel{ color:var(--circuit); }
+  .story-panel svg{ width:100%; height:auto; max-width:190px; }
+  .story-panel .pcaption{
+    margin-top:16px;
+    font-size:13.5px;
+    color:var(--paper-dim);
+    max-width:26ch;
+  }
+  .story-banner{
+    margin-top:1px;
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-top:none;
+    padding:26px 32px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .story-banner .bicon{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink);
+    background:var(--wheat);
+    font-size:12px;
+    padding:4px 9px;
+    letter-spacing:.06em;
+    flex-shrink:0;
+  }
+  .story-banner p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--paper);
+  }
+
+  .stick{ fill:none; stroke:var(--paper); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .stick-face circle{ fill:var(--paper); }
+  .ground{ stroke:var(--line-strong); stroke-width:2; }
+  .plant{ stroke:var(--clay); stroke-width:2.5; }
+  .tech-line{ stroke:var(--circuit); stroke-width:2; fill:none; }
+  .tech-node{ fill:var(--circuit); }
+  .gap-dash{ stroke:var(--paper-dim); stroke-width:1.5; stroke-dasharray:4 5; }
+  .screen{ stroke:var(--circuit); stroke-width:2; fill:none; }
+  .screen-line{ stroke:var(--circuit); stroke-width:2; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .hoe-arm{ animation:hoeSwing 1.6s ease-in-out infinite; transform-origin:145px 128px; }
+    @keyframes hoeSwing{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(-16deg); } }
+
+    .sweat-drop{ animation:sweatFall 1.8s ease-in infinite; }
+    @keyframes sweatFall{ 0%{ transform:translateY(0); opacity:0; } 15%{ opacity:1; } 85%{ opacity:0; } 100%{ transform:translateY(14px); opacity:0; } }
+
+    .amaze-arms{ animation:amazeBounce 2.2s ease-in-out infinite; transform-origin:40px 120px; }
+    @keyframes amazeBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+
+    .chip-light{ animation:chipBlink 1.6s ease-in-out infinite; }
+    .chip-light:nth-child(2){ animation-delay:.3s; }
+    .chip-light:nth-child(3){ animation-delay:.6s; }
+    @keyframes chipBlink{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
+
+    .sparkle{ animation:sparkleBlink 1.4s ease-in-out infinite; }
+    .sparkle:nth-child(2){ animation-delay:.4s; }
+    @keyframes sparkleBlink{ 0%,100%{ opacity:.15; transform:scale(.8); } 50%{ opacity:1; transform:scale(1.15); } }
+
+    .head-hold{ animation:headShake 2.4s ease-in-out infinite; transform-origin:110px 190px; }
+    @keyframes headShake{ 0%,100%{ transform:rotate(0deg); } 25%{ transform:rotate(-3deg); } 75%{ transform:rotate(3deg); } }
+
+    .gap-mark{ animation:gapPulse 1.8s ease-in-out infinite; }
+    @keyframes gapPulse{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+
+    .type-hands{ animation:typeTwitch 0.5s ease-in-out infinite alternate; transform-origin:100px 130px; }
+    @keyframes typeTwitch{ from{ transform:translateY(0); } to{ transform:translateY(2px); } }
+
+    .cursor-blink{ animation:cursorBlink 1s steps(1) infinite; }
+    @keyframes cursorBlink{ 0%,49%{ opacity:1; } 50%,100%{ opacity:0; } }
+
+    .blink-eye{ animation:eyeBlink 3.6s ease-in-out infinite; transform-origin:center; }
+    .blink-eye:nth-of-type(2){ animation-delay:.08s; }
+    @keyframes eyeBlink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(.1); } }
+
+    .plant{ animation:wheatSway 3s ease-in-out infinite; transform-origin:bottom center; }
+    .plant:nth-of-type(2){ animation-delay:.3s; }
+    .plant:nth-of-type(3){ animation-delay:.6s; }
+    @keyframes wheatSway{ 0%,100%{ transform:rotate(-3deg); } 50%{ transform:rotate(3deg); } }
+
+    .data-flow{ animation:dataFlow 2.4s linear infinite; }
+    @keyframes dataFlow{ 0%{ offset-distance:0%; opacity:0; } 8%{ opacity:1; } 92%{ opacity:1; } 100%{ offset-distance:100%; opacity:0; } }
+
+    .walker{ animation:walkAcross 14s linear infinite; }
+    @keyframes walkAcross{ 0%{ transform:translateX(-60px); } 100%{ transform:translateX(calc(100vw + 60px)); } }
+    .walk-leg-a{ animation:walkLegA .6s ease-in-out infinite; transform-origin:0 0; }
+    .walk-leg-b{ animation:walkLegB .6s ease-in-out infinite; transform-origin:0 0; }
+    @keyframes walkLegA{ 0%,100%{ transform:rotate(18deg); } 50%{ transform:rotate(-18deg); } }
+    @keyframes walkLegB{ 0%,100%{ transform:rotate(-18deg); } 50%{ transform:rotate(18deg); } }
+    .walk-arm-a{ animation:walkLegB .6s ease-in-out infinite; transform-origin:0 0; }
+    .walk-arm-b{ animation:walkLegA .6s ease-in-out infinite; transform-origin:0 0; }
+
+    .float-particle{ animation:floatUp linear infinite; }
+    @keyframes floatUp{ 0%{ transform:translateY(0) translateX(0); opacity:0; } 10%{ opacity:.7; } 90%{ opacity:.4; } 100%{ transform:translateY(-260px) translateX(var(--drift,20px)); opacity:0; } }
+
+    .glow-blob{ animation:blobDrift 12s ease-in-out infinite; }
+    @keyframes blobDrift{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(30px,-20px) scale(1.15); } }
+
+    .marquee-track{ animation:marqueeScroll 22s linear infinite; }
+    @keyframes marqueeScroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+    .type-cursor{ animation:cursorBlink .9s steps(1) infinite; }
+
+    .reveal{ transition:opacity .7s ease, transform .7s ease; }
+    .reveal:not(.revealed){ opacity:0; transform:translateY(28px); }
+    .reveal.revealed{ opacity:1; transform:translateY(0); }
+
+    .skill-bar span{ transition:width 1.1s cubic-bezier(.16,.84,.44,1); }
+
+    .pulse-dot{ animation:pulseDot 1.8s ease-in-out infinite; }
+    @keyframes pulseDot{ 0%,100%{ box-shadow:0 0 0 0 rgba(73,211,199,.5); } 50%{ box-shadow:0 0 0 6px rgba(73,211,199,0); } }
+
+    .cursor-glow{ transition:transform .08s linear; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1 !important; transform:none !important; }
+  }
+
+  /* ---------- EXPERTISE ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .card{
+    background:var(--ink);
+    padding:38px 32px;
+    transition:background .25s ease;
+  }
+  .card:hover{ background:var(--ink-soft); }
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--wheat);
+    margin-bottom:20px; display:block;
+  }
+  .card h3{ font-size:21px; margin-bottom:12px; font-weight:500; }
+  .card p{ color:var(--paper-dim); font-size:15px; }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{ display:flex; flex-direction:column; }
+  .project{
+    display:grid;
+    grid-template-columns:70px 1fr auto;
+    align-items:start;
+    gap:28px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+  }
+  .project:last-child{ border-bottom:1px solid var(--line); }
+  .project .idx{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--circuit);
+    font-size:14px;
+    padding-top:6px;
+  }
+  .project h3{ font-size:24px; font-weight:500; margin-bottom:8px; }
+  .project p{ color:var(--paper-dim); max-width:60ch; font-size:15.5px; }
+  .stack{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;
+  }
+  .stack span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.04em;
+    border:1px solid var(--line-strong);
+    padding:4px 10px;
+    color:var(--paper-dim);
+  }
+  .project .arrow{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--paper-dim);
+    font-size:20px;
+    align-self:center;
+    transition:transform .2s ease, color .2s ease;
+  }
+  .project:hover .arrow{ color:var(--wheat); transform:translateX(4px); }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    text-align:left;
+    padding-bottom:130px;
+  }
+  .contact-inner{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:end;
+  }
+  .contact h2{ font-size:clamp(34px,5vw,54px); }
+  .contact p{ color:var(--paper-dim); font-size:17px; margin-top:16px; max-width:46ch; }
+  .contact-link{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:clamp(22px,3vw,30px);
+    color:var(--wheat);
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:10px;
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .contact-link:hover{ color:var(--wheat-bright); border-color:var(--wheat); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--paper-dim);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .nav-cta{ display:none; }
+    .nav-toggle{ display:block; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero{ padding:80px 0 60px; }
+    .about-grid{ grid-template-columns:1fr; gap:24px; }
+    .about-mark{ font-size:70px; }
+    .vision-grid{ grid-template-columns:1fr; gap:32px; }
+    .cards{ grid-template-columns:1fr; }
+    .project{ grid-template-columns:40px 1fr; }
+    .project .arrow{ display:none; }
+    .contact-inner{ grid-template-columns:1fr; gap:28px; }
+    section{ padding:72px 0; }
+    .wrap{ padding:0 22px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">Yousaf.</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#projects">Work</a>
-                <a href="#contact" class="cta-btn">Hire Me</a>
-            </div>
-        </div>
-    </nav>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="reveal active">
-            <!-- ⚠️ یہاں اپنی تصویر کا نام لکھیں -->
-            <img src="profile.jpg" alt="Yousaf Profile" class="profile-img">
-            
-            <h1>Hi, I'm Yousaf.<br>I Build Digital Futures.</h1>
-            <p>An AI Content Creator, Video Editor, and Software Developer dedicated to crafting intelligent tools and stunning visual experiences.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn-primary">View My Work</a>
-                <a href="#contact" class="btn-secondary">Contact Me</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- About Section -->
-    <section id="about" class="reveal">
-        <div class="section-header">
-            <h2>About Me</h2>
-            <p>Bridging the gap between creative design and technical innovation.</p>
-        </div>
-        <div style="max-width: 800px; margin: 0 auto; text-align: center; color: var(--gray); font-size: 1.1rem;">
-            <p>I am a multi-disciplinary creator based in Pakistan. With expertise spanning AI automation, high-end video production, and graphic design, I help brands tell their stories through technology. My mission is to create software that feels human and designs that drive results.</p>
-        </div>
-    </section>
-
-    <!-- Services Section (Clickable Cards) -->
-    <section id="services" class="reveal">
-        <div class="section-header">
-            <h2>My Expertise</h2>
-            <p>Click on any card below to view detailed information about my skills and experience.</p>
-        </div>
-        <div class="grid-3">
-            <div class="service-card" onclick="openModal('ai')">
-                <div class="icon-box">🤖</div>
-                <h3>AI Development</h3>
-                <p>Custom Python automation, GitHub extensions, and integrating Google Gemini API for smart coding assistants.</p>
-                <div class="click-hint">Click to learn more →</div>
-            </div>
-            <div class="service-card" onclick="openModal('video')">
-                <div class="icon-box"></div>
-                <h3>Video Editing</h3>
-                <p>Cinematic storytelling, color grading, motion graphics, and sound design for YouTube and corporate clients.</p>
-                <div class="click-hint">Click to learn more →</div>
-            </div>
-            <div class="service-card" onclick="openModal('design')">
-                <div class="icon-box">🎨</div>
-                <h3>Graphic Design</h3>
-                <p>Brand identity systems, social media visuals, and UI/UX design focused on user engagement and clarity.</p>
-                <div class="click-hint">Click to learn more →</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="reveal">
-        <div class="section-header">
-            <h2>Featured Projects</h2>
-            <p>A selection of my recent work across different domains.</p>
-        </div>
-        <div class="grid-3">
-            <div class="project-card">
-                <div class="project-img">AI Code Generator Preview</div>
-                <div class="project-info">
-                    <h3>Yousaf AI Code Generator</h3>
-                    <p style="color:var(--gray); font-size:0.9rem; margin-top:10px;">A Flask-based web app that generates clean HTML/CSS code using Google Gemini API.</p>
-                    <div class="tags"><span>Python</span><span>Flask</span><span>Gemini API</span></div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-img">Portfolio Website V2</div>
-                <div class="project-info">
-                    <h3>Professional Portfolio</h3>
-                    <p style="color:var(--gray); font-size:0.9rem; margin-top:10px;">A modern, responsive personal website built with pure HTML/CSS and deployed on GitHub Pages.</p>
-                    <div class="tags"><span>HTML5</span><span>CSS3</span><span>GitHub Pages</span></div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-img">Brand Identity Case Study</div>
-                <div class="project-info">
-                    <h3>Tech Brand Rebranding</h3>
-                    <p style="color:var(--gray); font-size:0.9rem; margin-top:10px;">Complete visual identity overhaul including logo, typography, and social media kit.</p>
-                    <div class="tags"><span>Illustrator</span><span>Figma</span><span>Branding</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="reveal">
-        <div class="contact-box">
-            <h2>Let's Create Something Amazing</h2>
-            <p>Have a project in mind? I'm always open to discussing new opportunities.</p>
-            <a href="mailto:yousaf@example.com" class="btn-primary" style="background:white; color:var(--dark);">Get In Touch</a>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Yousaf. Crafted with precision and passion.</p>
-    </footer>
-
-    <!-- MODAL POP-UP STRUCTURE -->
-    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="close-btn" onclick="closeModal(event)">&times;</span>
-            <h2 class="modal-title" id="mTitle"></h2>
-            <div class="modal-body" id="mBody"></div>
-            <div class="modal-skills-title">Key Skills & Tools</div>
-            <div id="mSkills"></div>
-        </div>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top"><em>Y</em>ousaf.</a>
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#about">About</a>
+      <a href="#vision">Vision</a>
+      <a href="#expertise">Services</a>
+      <a href="#projects">Work</a>
+      <a href="#contact">Contact</a>
     </div>
+    <a class="nav-cta" href="#contact">Hire Me →</a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
 
-    <script>
-        // Scroll Animation Logic
-        window.addEventListener('scroll', reveal);
-        function reveal(){
-            var reveals = document.querySelectorAll('.reveal');
-            for(var i = 0; i < reveals.length; i++){
-                var windowheight = window.innerHeight;
-                var revealtop = reveals[i].getBoundingClientRect().top;
-                var revealpoint = 150;
-                if(revealtop < windowheight - revealpoint){
-                    reveals[i].classList.add('active');
-                }
-            }
+<main id="top">
+
+  <section class="hero" style="border-top:none; padding-top:120px;">
+    <div class="glow-blob"></div>
+    <div class="particles" id="particles"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">AI Development · Video · Design<span class="type-cursor">▍</span></span>
+          <h1>Hi, I'm Yousaf.<br>I build <span class="accent">digital futures.</span></h1>
+          <p class="lede">An AI content creator, video editor, and software developer based in Pakistan — crafting intelligent tools and stunning visual experiences that help brands tell their story through technology.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#projects">View My Work</a>
+            <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div aria-hidden="true">
+          <svg class="signature" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
+            <path class="furrow" d="M10 40 Q 60 10, 110 40 T 210 40" />
+            <path class="furrow-b" d="M10 90 Q 60 60, 110 90 T 210 90" />
+            <path class="furrow" d="M10 140 Q 60 110, 110 140 T 210 140" />
+            <path class="furrow-b" d="M10 190 Q 60 160, 110 190 T 210 190" />
+            <path class="trace" d="M210 40 H 260 V 90 H 320" />
+            <path class="trace" d="M210 90 H 240 V 140 H 300 V 190 H 360" />
+            <path class="trace" d="M210 140 H 270 V 40 H 340" />
+            <path class="trace" d="M210 190 H 250" />
+            <circle class="node" cx="320" cy="90" r="4" />
+            <circle class="node" cx="360" cy="190" r="4" />
+            <circle class="node" cx="340" cy="40" r="4" />
+            <circle class="node" cx="300" cy="140" r="4" />
+          </svg>
+        </div>
+      </div>
+
+      <svg class="hero-divider signature" viewBox="0 0 1120 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="furrow" d="M0 20 Q 40 5, 80 20 T 160 20 T 240 20 T 320 20 T 400 20" />
+        <path class="trace" d="M400 20 H 480 V 8 H 560 V 32 H 660 H 760 V 20 H 900 H 1120" />
+      </svg>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Quantum Computing</span><span>Cybersecurity</span><span>Artificial Intelligence</span><span>Agri-Tech</span><span>Punjab, Pakistan</span><span>China · CSC 2028</span>
+      <span>Quantum Computing</span><span>Cybersecurity</span><span>Artificial Intelligence</span><span>Agri-Tech</span><span>Punjab, Pakistan</span><span>China · CSC 2028</span>
+    </div>
+  </div>
+
+  <section id="story" class="story">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why I'm Doing This</span>
+        <h2>The gap I saw — and the one I'm closing.</h2>
+      </div>
+
+      <div class="story-grid">
+
+        <!-- Panel 1: Pakistan, working the field -->
+        <div class="story-panel reveal">
+          <span class="plabel">Pakistan</span>
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <line class="ground" x1="10" y1="205" x2="210" y2="205"/>
+            <g class="plant">
+              <path d="M35 205 V178 M28 185 L35 178 L42 185"/>
+              <path d="M60 205 V172 M52 180 L60 172 L68 180"/>
+              <path d="M85 205 V182 M78 189 L85 182 L92 189"/>
+            </g>
+            <g class="stick">
+              <circle cx="150" cy="108" r="9"/>
+              <path d="M150 117 Q158 140 148 162"/>
+              <path d="M148 162 L136 205"/>
+              <path d="M148 162 L163 200"/>
+              <g class="hoe-arm">
+                <path d="M152 128 L176 148"/>
+                <path d="M176 148 L196 198"/>
+                <path d="M186 190 L206 198"/>
+              </g>
+            </g>
+            <path class="stick sweat-drop" d="M160 90 q3 5 0 8 q-3 -3 0 -8" fill="var(--circuit)"/>
+          </svg>
+          <p class="pcaption">Hard work, every single day — this is where I come from.</p>
+        </div>
+
+        <!-- Panel 2: China Technology -->
+        <div class="story-panel china reveal">
+          <span class="plabel">China Technology</span>
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <line class="ground" x1="10" y1="205" x2="210" y2="205"/>
+            <g class="stick stick-face">
+              <circle cx="45" cy="102" r="9"/>
+              <path d="M41 102 q4 4 8 0" class="tech-line"/>
+              <circle class="blink-eye" cx="41" cy="99" r="1.2"/>
+              <circle class="blink-eye" cx="49" cy="99" r="1.2"/>
+              <path d="M45 111 V165" />
+              <path d="M45 165 L33 205" />
+              <path d="M45 165 L57 205" />
+              <g class="amaze-arms">
+                <path d="M45 122 L22 100"/>
+                <path d="M45 122 L68 96"/>
+              </g>
+            </g>
+            <g class="tech-line">
+              <rect x="95" y="120" width="100" height="62" rx="6"/>
+              <path d="M95 140 H80 M95 160 H80 M195 135 H210 M195 165 H210"/>
+              <path d="M120 120 V105 M150 120 V105 M170 182 V197"/>
+            </g>
+            <circle class="tech-node chip-light" cx="115" cy="150" r="4"/>
+            <circle class="tech-node chip-light" cx="145" cy="150" r="4"/>
+            <circle class="tech-node chip-light" cx="175" cy="150" r="4"/>
+            <circle class="tech-node data-flow" r="3" style="offset-path:path('M95 140 H80 M120 120 V140'); offset-rotate:0deg;"/>
+            <path class="sparkle" d="M180 100 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="var(--wheat)"/>
+            <path class="sparkle" d="M60 60 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="var(--wheat)"/>
+          </svg>
+          <p class="pcaption">Then I saw what technology could really do.</p>
+        </div>
+
+        <!-- Panel 3: The gap - overwhelmed -->
+        <div class="story-panel reveal">
+          <span class="plabel">The Gap</span>
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <line class="ground" x1="10" y1="205" x2="210" y2="205"/>
+            <path class="gap-dash" d="M30 205 H190"/>
+            <text x="105" y="55" text-anchor="middle" class="gap-mark" font-family="IBM Plex Mono, monospace" font-size="26" fill="var(--paper-dim)">?</text>
+            <g class="stick head-hold">
+              <path d="M110 178 L92 165"/>
+              <path d="M110 178 L128 165"/>
+              <circle cx="92" cy="160" r="3.5"/>
+              <circle cx="128" cy="160" r="3.5"/>
+              <circle cx="110" cy="158" r="9"/>
+              <path d="M110 167 V186"/>
+              <path d="M110 186 L96 200 L90 205"/>
+              <path d="M110 186 L124 200 L130 205"/>
+            </g>
+          </svg>
+          <p class="pcaption">For a while, the distance felt impossible to close.</p>
+        </div>
+
+        <!-- Panel 4: FA Computer Student, closing the gap -->
+        <div class="story-panel china reveal">
+          <span class="plabel">Today</span>
+          <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <line class="ground" x1="10" y1="205" x2="210" y2="205"/>
+            <path class="stick" d="M55 195 H165 M65 195 V205 M155 195 V205"/>
+            <rect class="screen" x="80" y="150" width="55" height="38"/>
+            <line class="screen-line cursor-blink" x1="90" y1="162" x2="118" y2="162"/>
+            <line class="screen-line" x1="90" y1="170" x2="112" y2="170" opacity=".6"/>
+            <line class="screen-line" x1="90" y1="178" x2="122" y2="178" opacity=".6"/>
+            <rect class="stick" x="78" y="188" width="59" height="7"/>
+            <g class="stick stick-face">
+              <circle cx="107" cy="112" r="9"/>
+              <path d="M102 113 q5 4 10 0" class="tech-line"/>
+              <circle class="blink-eye" cx="103" cy="109" r="1.1"/>
+              <circle class="blink-eye" cx="111" cy="109" r="1.1"/>
+              <path d="M107 121 V158"/>
+              <g class="type-hands">
+                <path d="M107 132 L88 188"/>
+                <path d="M107 132 L126 188"/>
+              </g>
+            </g>
+          </svg>
+          <p class="pcaption">FA Computer Science student — I already know how to use a computer well.</p>
+        </div>
+
+      </div>
+
+      <div class="walker-strip" aria-hidden="true">
+        <svg class="walker" width="46" height="56" viewBox="0 0 46 56" xmlns="http://www.w3.org/2000/svg">
+          <g class="stick">
+            <circle cx="23" cy="10" r="7"/>
+            <path d="M23 17 V34"/>
+            <path class="walk-arm-a" d="M23 22 L12 30"/>
+            <path class="walk-arm-b" d="M23 22 L34 30"/>
+            <path class="walk-leg-a" d="M23 34 L14 52"/>
+            <path class="walk-leg-b" d="M23 34 L32 52"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="story-banner">
+        <span class="bicon">NOTE</span>
+        <p>I'm not starting from zero. I'm an FA Computer Science student who already knows how to use a computer well — and I'm building on that, step by step, toward China.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-mark" aria-hidden="true">01</div>
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 style="margin-top:16px; margin-bottom:24px;">Bridging creative design and technical innovation.</h2>
+        <div class="about-body">
+          <p>I am a multi-disciplinary creator based in Pakistan. With expertise spanning <strong>AI automation</strong>, <strong>high-end video production</strong>, and <strong>graphic design</strong>, I help brands tell their stories through technology.</p>
+          <p>My mission is to create software that feels human, and designs that drive results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="vision">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Road Ahead</span>
+        <h2>From Punjab's fields to China's frontier labs.</h2>
+      </div>
+      <div class="vision-grid">
+        <div class="vision-copy">
+          <p>Behind the code and the design work is a <strong>farmer's son from Punjab, Pakistan</strong>. That background isn't something I've left behind — it's the reason I'm building toward a Bachelor's degree in China under the <strong>Chinese Government Scholarship (CSC)</strong>, with a focus on <strong>Quantum Computing</strong>, <strong>Artificial Intelligence</strong>, and <strong>Cybersecurity</strong>.</p>
+          <p>The goal isn't just a degree. It's to bring that technology home — to found a <strong>China-Pakistan agri-tech company</strong> that applies what China has already mastered in computing and automation to modernize the farms I grew up around.</p>
+          <p class="flag">Punjab, Pakistan → China (CSC, 2028) → Back to the field</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <span class="pnum">Q</span>
+            <div>
+              <h3>Quantum Computing</h3>
+              <p>Studying the systems that will redefine computation itself — and how they eventually reach real industries, agriculture included.</p>
+            </div>
+          </div>
+          <div class="pillar reveal">
+            <span class="pnum">C</span>
+            <div>
+              <h3>Cybersecurity</h3>
+              <p>Learning to secure the connected, automated systems that future agri-tech infrastructure will depend on — from day one, not as an afterthought.</p>
+            </div>
+          </div>
+          <div class="pillar reveal">
+            <span class="pnum">A</span>
+            <div>
+              <h3>Artificial Intelligence</h3>
+              <p>Already building with it today — the bridge skill connecting my current work to the larger systems I want to design tomorrow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Expertise</span>
+        <h2>What I work on</h2>
+        <p>Three disciplines, one throughline — using technology to build things that matter.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <span class="tag">01 · Build</span>
+          <h3>AI Development</h3>
+          <p>Custom Python automation, GitHub extensions, and integrating the Google Gemini API for smart coding assistants.</p>
+          <div class="skill-bar" data-fill="88"><span></span></div>
+          <div class="skill-label"><span>Proficiency</span><span>88%</span></div>
+        </div>
+        <div class="card reveal">
+          <span class="tag">02 · Craft</span>
+          <h3>Video Editing</h3>
+          <p>Cinematic storytelling, color grading, motion graphics, and sound design for YouTube and corporate clients.</p>
+          <div class="skill-bar" data-fill="82"><span></span></div>
+          <div class="skill-label"><span>Proficiency</span><span>82%</span></div>
+        </div>
+        <div class="card reveal">
+          <span class="tag">03 · Design</span>
+          <h3>Graphic Design</h3>
+          <p>Brand identity systems, social media visuals, and UI/UX design focused on user engagement and clarity.</p>
+          <div class="skill-bar" data-fill="80"><span></span></div>
+          <div class="skill-label"><span>Proficiency</span><span>80%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected Work</span>
+        <h2>Featured Projects</h2>
+        <p>A selection of recent work across AI, web, and brand design.</p>
+      </div>
+      <div class="projects">
+        <div class="project reveal">
+          <span class="idx">01</span>
+          <div>
+            <h3>Yousaf AI Code Generator</h3>
+            <p>A Flask-based web app that generates clean HTML/CSS code using the Google Gemini API.</p>
+            <div class="stack"><span>Python</span><span>Flask</span><span>Gemini API</span></div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+        <div class="project reveal">
+          <span class="idx">02</span>
+          <div>
+            <h3>Professional Portfolio</h3>
+            <p>A modern, responsive personal website built with pure HTML/CSS and deployed on GitHub Pages.</p>
+            <div class="stack"><span>HTML5</span><span>CSS3</span><span>GitHub Pages</span></div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+        <div class="project reveal">
+          <span class="idx">03</span>
+          <div>
+            <h3>Tech Brand Rebranding</h3>
+            <p>A complete visual identity overhaul including logo, typography, and social media kit.</p>
+            <div class="stack"><span>Illustrator</span><span>Figma</span><span>Branding</span></div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h2 style="margin-top:16px;">Let's create something amazing.</h2>
+        <p>Have a project in mind, or want to collaborate? I'm always open to discussing new opportunities.</p>
+      </div>
+      <div>
+        <a class="contact-link" href="mailto:yousaf@example.com">yousaf@example.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yousaf. Crafted with precision and passion.</span>
+    <span style="display:flex; align-items:center; gap:8px;">
+      <span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:var(--circuit);display:inline-block;"></span>
+      Open to new opportunities
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  const progress = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    if(progress) progress.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive:true });
+  updateProgress();
+
+  // Cursor glow (desktop only)
+  const glow = document.getElementById('cursorGlow');
+  if (glow && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    window.addEventListener('mousemove', (e)=>{
+      glow.style.transform = `translate(${e.clientX - 110}px, ${e.clientY - 110}px)`;
+    }, { passive:true });
+  }
+
+  // Floating particles in hero
+  const particleHost = document.getElementById('particles');
+  if (particleHost && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    for (let i=0; i<18; i++){
+      const p = document.createElement('div');
+      p.className = 'float-particle';
+      p.style.left = Math.random()*100 + '%';
+      p.style.setProperty('--drift', (Math.random()*40-20) + 'px');
+      p.style.animationDuration = (6 + Math.random()*6) + 's';
+      p.style.animationDelay = (Math.random()*6) + 's';
+      particleHost.appendChild(p);
+    }
+  }
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          entry.target.classList.add('revealed');
+          io.unobserve(entry.target);
         }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -40px 0px' });
+    revealEls.forEach((el, i)=>{
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach(el => el.classList.add('revealed'));
+  }
 
-        // Modal Data & Logic
-        const modalData = {
-            ai: {
-                title: " AI & Software Development",
-                body: "I specialize in building intelligent software solutions that bridge the gap between complex AI models and everyday usability. My work focuses on creating custom Python automation scripts, developing browser extensions for GitHub, and integrating Google Gemini API to build smart coding assistants. I believe in writing clean, efficient code that solves real-world problems.",
-                skills: ["Python", "Flask Framework", "Google Gemini API", "Automation Scripts", "GitHub Extensions", "REST APIs"]
-            },
-            video: {
-                title: " Professional Video Editing",
-                body: "With extensive experience in post-production, I craft compelling visual narratives that captivate audiences. My expertise spans cinematic storytelling, advanced color grading, seamless transitions, motion graphics, and professional sound design. I have worked with diverse clients ranging from YouTube creators to corporate brands, delivering high-quality content that drives engagement.",
-                skills: ["Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Color Grading", "Motion Graphics", "Sound Design"]
-            },
-            design: {
-                title: "🎨 Graphic & UI/UX Design",
-                body: "I create visually stunning designs that communicate brand messages effectively and drive user action. From complete brand identity systems to social media visuals and UI/UX interfaces, I focus on typography, color theory, and user-centric layouts. Every pixel is placed with purpose to ensure maximum impact and clarity across both print and digital platforms.",
-                skills: ["Adobe Photoshop", "Illustrator", "Figma", "Brand Identity", "UI/UX Design", "Social Media Graphics"]
-            }
-        };
-
-        const overlay = document.getElementById('modalOverlay');
-        const mTitle = document.getElementById('mTitle');
-        const mBody = document.getElementById('mBody');
-        const mSkills = document.getElementById('mSkills');
-
-        function openModal(type) {
-            const info = modalData[type];
-            mTitle.innerText = info.title;
-            mBody.innerText = info.body;
-            mSkills.innerHTML = info.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+  // Skill bar fill on scroll into view
+  const bars = document.querySelectorAll('.skill-bar');
+  if ('IntersectionObserver' in window){
+    const barIo = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          const fill = entry.target.dataset.fill || 0;
+          entry.target.querySelector('span').style.width = fill + '%';
+          barIo.unobserve(entry.target);
         }
+      });
+    }, { threshold:0.4 });
+    bars.forEach(b => barIo.observe(b));
+  }
 
-        function closeModal(e) {
-            if (e.target === overlay || e.target.classList.contains('close-btn')) {
-                overlay.classList.remove('active');
-                document.body.style.overflow = 'auto'; // Restore scrolling
-            }
-        }
+  // Subtle tilt on expertise cards
+  document.querySelectorAll('.card').forEach(card=>{
+    card.classList.add('tilt');
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(600px) rotateX(${y * -5}deg) rotateY(${x * 5}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+  });
 
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                overlay.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-    </script>
+  // Ripple on primary buttons
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.style.position = 'relative';
+    btn.style.overflow = 'hidden';
+    btn.addEventListener('click', function(e){
+      const r = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.style.position = 'absolute';
+      ripple.style.left = (e.clientX - r.left) + 'px';
+      ripple.style.top = (e.clientY - r.top) + 'px';
+      ripple.style.width = ripple.style.height = '10px';
+      ripple.style.background = 'rgba(255,255,255,0.35)';
+      ripple.style.borderRadius = '50%';
+      ripple.style.transform = 'translate(-50%,-50%) scale(0)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.transition = 'transform .6s ease, opacity .6s ease';
+      this.appendChild(ripple);
+      requestAnimationFrame(()=>{ ripple.style.transform = 'translate(-50%,-50%) scale(18)'; ripple.style.opacity = '0'; });
+      setTimeout(()=> ripple.remove(), 650);
+    });
+  });
+
+  // Mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  if (toggle){
+    toggle.addEventListener('click', ()=>{
+      const open = links.style.display === 'flex';
+      links.style.display = open ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '76px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'var(--ink)';
+      links.style.padding = '20px 22px';
+      links.style.borderTop = '1px solid var(--line)';
+      links.style.gap = '18px';
+    });
+  }
+</script>
 
 </body>
 </html>
