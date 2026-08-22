@@ -162,6 +162,7 @@
   .furrow-b{ stroke:var(--wheat); stroke-width:1.4; opacity:.55; }
   .trace{ stroke:var(--circuit); stroke-width:1.4; }
   .node{ fill:var(--circuit); }
+  .draw-svg path{ transition:stroke-dashoffset 1.4s cubic-bezier(.16,.84,.44,1); }
 
   .hero-divider{
     margin-top:86px;
@@ -299,6 +300,74 @@
   }
 
   .tilt{ will-change:transform; }
+
+  /* ---------- ROADMAP INFOGRAPHIC ---------- */
+  .roadmap-track{ position:relative; margin-top:64px; }
+  .roadmap-line{
+    position:absolute; top:29px; left:29px; right:29px; height:2px;
+    background:var(--line-strong); z-index:0;
+  }
+  .roadmap-line-fill{
+    display:block; height:100%; width:0%;
+    background:linear-gradient(90deg, var(--clay), var(--wheat), var(--circuit));
+    transition:width 1.6s cubic-bezier(.16,.84,.44,1);
+  }
+  .roadmap-steps{
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:18px;
+    position:relative; z-index:1;
+  }
+  .rstep{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .rstep .rnum{
+    width:58px; height:58px; border-radius:50%;
+    background:var(--ink); border:2px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--paper); margin-bottom:18px;
+    transform-style:preserve-3d;
+    transition:border-color .3s ease;
+  }
+  .roadmap-walker-wrap{ position:absolute; top:-2px; left:0; width:100%; height:36px; pointer-events:none; z-index:2; }
+  .roadmap-walker{ position:absolute; top:0; }
+  .rstep:nth-child(1) .rnum{ border-color:var(--clay); }
+  .rstep:nth-child(2) .rnum{ border-color:var(--wheat); }
+  .rstep:nth-child(3) .rnum{ border-color:var(--circuit); }
+  .rstep:nth-child(4) .rnum{ border-color:var(--clay); }
+  .rstep:nth-child(5) .rnum{ border-color:var(--wheat); }
+  .rstep .ryear{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--circuit); margin-bottom:6px;
+  }
+  .rstep h3{ font-size:15.5px; font-weight:500; margin-bottom:6px; }
+  .rstep p{ font-size:12.5px; color:var(--paper-dim); max-width:21ch; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal.revealed .rnum{ animation:popScale .55s cubic-bezier(.34,1.56,.64,1), tilt3d 3.4s ease-in-out .55s infinite; }
+    @keyframes popScale{ 0%{ transform:scale(.4); } 60%{ transform:scale(1.14); } 100%{ transform:scale(1); } }
+    @keyframes tilt3d{
+      0%,100%{ transform:perspective(400px) rotateY(0deg) rotateX(0deg) translateZ(0); }
+      25%{ transform:perspective(400px) rotateY(18deg) rotateX(-8deg) translateZ(6px); }
+      75%{ transform:perspective(400px) rotateY(-18deg) rotateX(8deg) translateZ(6px); }
+    }
+    .rstep:nth-child(1) .rnum{ animation-delay:.1s, .1s; }
+    .rstep:nth-child(2) .rnum{ animation-delay:.18s, .5s; }
+    .rstep:nth-child(3) .rnum{ animation-delay:.26s, .9s; }
+    .rstep:nth-child(4) .rnum{ animation-delay:.34s, 1.3s; }
+    .rstep:nth-child(5) .rnum{ animation-delay:.42s, 1.7s; }
+
+    .roadmap-walker{ animation:roadmapWalk 9s linear infinite; }
+    @keyframes roadmapWalk{ 0%{ left:0%; } 100%{ left:calc(100% - 26px); } }
+  }
+
+  @media (max-width: 860px){
+    .roadmap-walker-wrap{ display:none; }
+  }
+
+  @media (max-width: 860px){
+    .roadmap-steps{ grid-template-columns:1fr; gap:26px; text-align:left; }
+    .rstep{ flex-direction:row; align-items:flex-start; text-align:left; gap:16px; }
+    .rstep .rnum{ margin-bottom:0; flex-shrink:0; }
+    .rstep p{ max-width:none; }
+    .roadmap-line{ display:none; }
+  }
 
   /* ---------- STORY (stick-figure strip) ---------- */
   .story{ padding-top:96px; }
@@ -581,6 +650,7 @@
       <a href="#story">Story</a>
       <a href="#about">About</a>
       <a href="#vision">Vision</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#expertise">Services</a>
       <a href="#projects">Work</a>
       <a href="#contact">Contact</a>
@@ -607,7 +677,7 @@
           </div>
         </div>
         <div aria-hidden="true">
-          <svg class="signature" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
+          <svg class="signature draw-svg" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
             <path class="furrow" d="M10 40 Q 60 10, 110 40 T 210 40" />
             <path class="furrow-b" d="M10 90 Q 60 60, 110 90 T 210 90" />
             <path class="furrow" d="M10 140 Q 60 110, 110 140 T 210 140" />
@@ -624,7 +694,7 @@
         </div>
       </div>
 
-      <svg class="hero-divider signature" viewBox="0 0 1120 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="hero-divider signature draw-svg" viewBox="0 0 1120 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path class="furrow" d="M0 20 Q 40 5, 80 20 T 160 20 T 240 20 T 320 20 T 400 20" />
         <path class="trace" d="M400 20 H 480 V 8 H 560 V 32 H 660 H 760 V 20 H 900 H 1120" />
       </svg>
@@ -828,6 +898,64 @@
     </div>
   </section>
 
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Plan</span>
+        <h2>Five steps from Punjab to China.</h2>
+        <p>The path from here to a CSC seat in 2028 — laid out, not left to chance.</p>
+      </div>
+
+      <div class="roadmap-track" id="roadmapTrack">
+        <div class="roadmap-line"><span class="roadmap-line-fill" id="roadmapFill"></span></div>
+        <div class="roadmap-walker-wrap" aria-hidden="true">
+          <svg class="walker roadmap-walker" width="30" height="36" viewBox="0 0 46 56" xmlns="http://www.w3.org/2000/svg">
+            <g class="stick" stroke-width="4">
+              <circle cx="23" cy="10" r="7"/>
+              <path d="M23 17 V34"/>
+              <path class="walk-arm-a" d="M23 22 L12 30"/>
+              <path class="walk-arm-b" d="M23 22 L34 30"/>
+              <path class="walk-leg-a" d="M23 34 L14 52"/>
+              <path class="walk-leg-b" d="M23 34 L32 52"/>
+            </g>
+          </svg>
+        </div>
+        <div class="roadmap-steps">
+          <div class="rstep reveal">
+            <div class="rnum"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c3-1 6-1 8 0v14c-2-1-5-1-8 0V5z"/><path d="M20 5c-3-1-6-1-8 0v14c2-1 5-1 8 0V5z"/></svg></div>
+            <span class="ryear">2026</span>
+            <h3>Foundation</h3>
+            <p>CSCA test prep, language certification, university shortlist finalized.</p>
+          </div>
+          <div class="rstep reveal">
+            <div class="rnum"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h9l3 3v13H6V4z"/><path d="M9 12h6M9 16h6"/></svg></div>
+            <span class="ryear">2026–27</span>
+            <h3>Documentation</h3>
+            <p>IBCC equivalence, notarized records, police clearance, medical exam.</p>
+          </div>
+          <div class="rstep reveal">
+            <div class="rnum"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2 5 5 .6-3.8 3.5 1 5-4.2-2.6L7.8 16l1-5L5 6.6 10 6z"/></svg></div>
+            <span class="ryear">2027</span>
+            <h3>Study Plan</h3>
+            <p>Personal statement and recommendation letters — the agri-tech story, sharpened.</p>
+          </div>
+          <div class="rstep reveal">
+            <div class="rnum"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg></div>
+            <span class="ryear">2027–28</span>
+            <h3>Submission</h3>
+            <p>Applications go in on both the HEC and CSC portals.</p>
+          </div>
+          <div class="rstep reveal">
+            <div class="rnum"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16l20-7-7 20-3-8-8-3z"/></svg></div>
+            <span class="ryear">2028</span>
+            <h3>Departure</h3>
+            <p>Visa, enrollment, and the first step onto campus in China.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="expertise">
     <div class="wrap">
       <div class="section-head reveal">
@@ -1025,6 +1153,53 @@
       setTimeout(()=> ripple.remove(), 650);
     });
   });
+
+  // Hero signature lines: redraw every time they scroll into view
+  const drawSvgs = document.querySelectorAll('.draw-svg');
+  const drawPaths = [];
+  drawSvgs.forEach(svg=>{
+    svg.querySelectorAll('path').forEach(p=>{
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      drawPaths.push(p);
+    });
+  });
+  if ('IntersectionObserver' in window){
+    const drawIo = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const paths = entry.target.querySelectorAll('path');
+        if (entry.isIntersecting){
+          paths.forEach((p, i)=>{
+            p.style.transitionDelay = (i * 90) + 'ms';
+            p.style.strokeDashoffset = '0';
+          });
+        } else {
+          paths.forEach(p=>{
+            p.style.transitionDelay = '0ms';
+            p.style.transition = 'none';
+            p.style.strokeDashoffset = p.style.strokeDasharray;
+            requestAnimationFrame(()=>{ p.style.transition = ''; });
+          });
+        }
+      });
+    }, { threshold:0.35 });
+    drawSvgs.forEach(svg => drawIo.observe(svg));
+  }
+
+  // Roadmap connecting line draws in on scroll
+  const roadmapTrack = document.getElementById('roadmapTrack');
+  if (roadmapTrack && 'IntersectionObserver' in window){
+    const rIo = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          document.getElementById('roadmapFill').style.width = '100%';
+          rIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.3 });
+    rIo.observe(roadmapTrack);
+  }
 
   // Mobile nav toggle
   const toggle = document.querySelector('.nav-toggle');
